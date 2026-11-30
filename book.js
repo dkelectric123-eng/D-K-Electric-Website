@@ -7,7 +7,8 @@
   const es = document.documentElement.lang === 'es';
   const T = es ? {
     loading: 'Buscando horarios…',
-    none: 'No hay horarios abiertos en línea ahora. Llame al 331-230-5878 y le damos uno.',
+    none: 'No hay horarios abiertos en línea ahora. Llame al 331-230-5878 y le damos uno, o ',
+    noneLink: 'déjenos un mensaje', noneHref: '/es/contacto',
     pickDay: 'Elija un día primero.',
     pickTime: 'Elija una hora.',
     sending: 'Reservando…',
@@ -20,7 +21,8 @@
     fail: 'Algo salió mal. Por favor llame al 331-230-5878.',
   } : {
     loading: 'Finding open times…',
-    none: 'No open times online right now. Call 331-230-5878 and we’ll give you one.',
+    none: 'No open times online right now. Call 331-230-5878 and we’ll give you one, or ',
+    noneLink: 'send us a message', noneHref: '/contact',
     pickDay: 'Pick a day first.',
     pickTime: 'Pick a time.',
     sending: 'Booking…',
@@ -75,7 +77,16 @@
       days = (await r.json()).days || {};
     } catch { days = {}; }
     const keys = Object.keys(days).sort();
-    if (!keys.length) { say(T.none, true); return; }
+    if (!keys.length) {
+      // Nothing to book: hide the form so nobody fills it in for nothing.
+      [...form.children].forEach((el) => { if (el !== msg) el.style.display = 'none'; });
+      say(T.none, true);
+      const a = document.createElement('a');
+      a.href = T.noneHref;
+      a.textContent = T.noneLink;
+      msg.append(a, '.');
+      return;
+    }
     say('');
     // Noon on the day keeps the label right whatever the visitor's own clock says.
     daysEl.replaceChildren(...keys.map((d) => chip(dayFmt.format(new Date(d + 'T12:00:00-06:00')), () => showTimes(d), daysEl)));

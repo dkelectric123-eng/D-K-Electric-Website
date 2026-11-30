@@ -1151,6 +1151,7 @@ html.js .fade-up.visible { opacity: 1; transform: translateY(0); }
 .slot:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 .book__msg { min-height: 1.4em; margin: -8px 0 18px; font-size: 15px; color: var(--navy); }
 .book__msg--err { color: #B3261E; font-weight: 600; }
+.book__msg a { color: inherit; text-decoration: underline; }
 .book__done { background: #F0FDF4; border: 1px solid #86EFAC; border-radius: 4px; padding: 24px; color: #166534; }
 .book__done-title { font: 800 1.3rem/1.2 var(--font-h); text-transform: uppercase; margin-bottom: 8px; }
 .book__done-when { font: 900 1.5rem/1.25 var(--font-h); color: var(--navy); margin-bottom: 10px; }
