@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+  D&K ELECTRIC — PÁGINA DE RESERVAS
+  Open times and booking come from /api/book (netlify/functions/book.js).
+  The page script is /book.js, shared with the other-language twin.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/assets/logo-mark-navy.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve una visita de estimado | D&amp;K Electric LLC — Batavia, IL</title>
+  <meta name="description" content="Elija una hora en línea y D&amp;K Electric viene a ver el trabajo y le da un precio justo. Condados de Kane y DuPage, IL. O llame al 331-230-5878." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dkelectricllc.com/es/reservar" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="alternate" hreflang="en" href="https://dkelectricllc.com/book" />
+  <link rel="alternate" hreflang="es" href="https://dkelectricllc.com/es/reservar" />
+  <link rel="alternate" hreflang="x-default" href="https://dkelectricllc.com/book" />
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Inicio","item":"https://dkelectricllc.com/es"},
+{"@type":"ListItem","position":2,"name":"Reservar visita","item":"https://dkelectricllc.com/es/reservar"}]}
+  </script>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- NAVIGATION - Edit logo and menu links here  -->
+<!-- ============================================ -->
+<header class="nav" role="banner">
+  <div class="nav__inner">
+    <a aria-label='D&K Electric LLC Home' class='nav__logo' href='/es' style='display:flex;align-items:center;gap:10px;text-decoration:none;'>
+      <img src="/assets/logo.png" alt="D&K Electric LLC logo" style="height:44px;width:auto;display:block;">
+      <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:#ffffff;letter-spacing:0.04em;text-transform:uppercase;">D&K ELECTRIC</span>
+    </a>
+    <nav class="nav__links" role="navigation" aria-label="Principal">
+      <a href='/es'>Inicio</a>
+      <a href='/es/servicios'>Servicios</a>
+      <a href='/es/zonas-de-servicio'>Zonas de servicio</a>
+      <a href='/es/nosotros'>Nosotros</a>
+      <a href='/es/contacto'>Contacto</a>
+        <a href='/es/blog'>Blog</a>
+      
+    </nav>
+    <div class="nav__cta">
+      <a href="tel:3312305878" class="btn btn--primary" aria-label="Llame a D&amp;K Electric">Llame al 331-230-5878</a>
+        <a class='nav__lang' href='/book' lang='en' hreflang='en'>English</a>
+    </div>
+    <button class="nav__hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav__mobile" id="mobileNav" aria-label="Navegación móvil">
+    <a href='/es'>Inicio</a>
+    <a href='/es/servicios'>Servicios</a>
+      <a href='/es/zonas-de-servicio'>Zonas de servicio</a>
+    <a href='/es/nosotros'>Nosotros</a>
+    <a href='/es/contacto'>Contacto</a>
+      <a class='active' href='/es/reservar'>Reservar visita</a>
+        <a href='/es/blog'>Blog</a>
+      
+    <a href="tel:3312305878" class="btn btn--primary">Llame al 331-230-5878</a>
+        <a class='nav__lang' href='/book' lang='en' hreflang='en'>English</a>
+        
+  </nav>
+</header>
+
+<main>
+<section class="page-hero" aria-labelledby="page-h1">
+  <div class="page-hero__inner">
+    <div class="page-hero__crumb"><a href='/es'>Inicio</a> / Reservar visita</div>
+    <h1 class="page-hero__h1" id="page-h1">Reserve una visita de estimado</h1>
+    <p class="page-hero__sub">Elija la hora que le convenga. Dany viene, ve el trabajo y le da un precio justo. Lo arreglamos bien. A la primera.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="book-h2">
+  <div class="container book">
+    <div class="form-card">
+      <h2 class="form-title" id="book-h2">Elija una hora</h2>
+      <p class="form-subtitle">La visita dura como una hora. Las horas están en hora del Centro.</p>
+
+      <noscript><p class="book__msg book__msg--err">Para reservar en línea se necesita JavaScript. Llame al 331-230-5878 o use el <a href="/es/contacto">formulario de contacto</a>.</p></noscript>
+
+      <form id="book-form" novalidate aria-describedby="book-msg">
+        <fieldset class="book__step">
+          <legend class="form-label">1. Día</legend>
+          <div class="slots" id="book-days"></div>
+        </fieldset>
+        <fieldset class="book__step" id="book-times-wrap" hidden>
+          <legend class="form-label">2. Hora</legend>
+          <div class="slots" id="book-times"></div>
+        </fieldset>
+        <p class="book__msg" id="book-msg" role="status" aria-live="polite"></p>
+
+        <fieldset class="book__step">
+          <legend class="form-label">3. Sus datos</legend>
+          <p style="display:none;"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="bk-name">Nombre completo <span aria-hidden="true">*</span></label>
+              <input class="form-input" type="text" id="bk-name" name="name" required autocomplete="name" aria-required="true" maxlength="80" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bk-phone">Teléfono <span aria-hidden="true">*</span></label>
+              <input class="form-input" type="tel" id="bk-phone" name="phone" required autocomplete="tel" aria-required="true" maxlength="30" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-address">Dirección del trabajo <span aria-hidden="true">*</span></label>
+            <input class="form-input" type="text" id="bk-address" name="address" required autocomplete="street-address" aria-required="true" maxlength="160" placeholder="Calle, ciudad" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-email">Correo electrónico</label>
+            <input class="form-input" type="email" id="bk-email" name="email" autocomplete="email" maxlength="120" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-job">¿Qué trabajo es?</label>
+            <select class="form-select" id="bk-job" name="job">
+                <option value="troubleshooting">Diagnóstico eléctrico</option>
+                <option value="ev-charger">Instalación de cargador EV</option>
+                <option value="panel-upgrade">Cambio de panel</option>
+                <option value="residential">Cableado residencial</option>
+                <option value="commercial">Eléctrico comercial</option>
+                <option value="industrial">Eléctrico industrial</option>
+                <option value="other">Otro / No estoy seguro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-notes">¿Algo que debamos saber?</label>
+            <textarea class="form-textarea" id="bk-notes" name="notes" rows="4" maxlength="1000" placeholder="Qué está pasando, código de la reja, qué puerta usar..."></textarea>
+          </div>
+        </fieldset>
+
+        <p style="font-size:13px;color:var(--text-muted-on-light);line-height:1.55;margin:4px 0 16px;">Al reservar nos pide que vayamos por su trabajo — podemos llamar o enviar texto al número que nos da. No enviamos mensajes de publicidad y nunca compartimos su número. Vea nuestra <a href="/es/privacidad">Política de privacidad</a>.</p>
+        <button type="submit" class="btn btn--primary btn--full" style="font-size:15px;padding:15px;">Reservar mi visita</button>
+        <p class="form-direct" style="margin-top:16px;">¿Chispas, olor a quemado o sin luz? No reserve — llame al <a href="tel:3312305878">331-230-5878</a>. Si alguien está en peligro, llame primero al 911.</p>
+      </form>
+
+      <div class="book__done" id="book-done" tabindex="-1" hidden>
+        <h3 class="book__done-title" id="book-done-title"></h3>
+        <p class="book__done-when" id="book-done-when"></p>
+        <p id="book-done-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================ -->
+<!-- FOOTER - Edit address, phone, and links here -->
+<!-- ============================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__logo">D<span>&</span>K ELECTRIC</div>
+      <p class="footer__tagline">Electricista con licencia y asegurado en los condados de Kane y DuPage, Illinois. Con base en Batavia. Atendemos todo el Fox Valley.</p>
+      <div class="footer__contact">
+        <a href="tel:3312305878">331-230-5878</a>
+        <a href="mailto:danielvega@dkelectricllc.com">danielvega@dkelectricllc.com</a>
+        <a>Batavia, IL 60510</a>
+        <a>Lun–Vie 8am–4pm | Emergencias: 24/7</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__heading">Páginas</div>
+      <ul class="footer__links">
+        <li><a href='/es'>Inicio</a></li>
+        <li><a href='/es/servicios'>Servicios</a>
+      <a href='/es/zonas-de-servicio'>Zonas de servicio</a></li>
+        <li><a href='/es/nosotros'>Nosotros</a></li>
+        <li><a href='/es/contacto'>Contacto</a></li>
+        <li><a href='/es/reservar'>Reservar visita</a>
+      </li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__heading"><a href="/es/zonas-de-servicio" style="color:inherit;">Zonas de servicio</a></div>
+        <div class="footer__cities">
+          <strong>Fox Valley</strong>
+          <a href='/es/zonas-de-servicio/batavia' style='color:inherit;'>Batavia</a> · <a href='/es/zonas-de-servicio/geneva' style='color:inherit;'>Geneva</a> · <a href='/es/zonas-de-servicio/st-charles' style='color:inherit;'>St. Charles</a> · <a href='/es/zonas-de-servicio/aurora' style='color:inherit;'>Aurora</a>
+        </div>
+        <div class="footer__cities" style="margin-top:14px;">
+          <strong>También atendemos</strong>
+          Elgin · South Elgin<br>Naperville · Wheaton · Lisle<br>Downers Grove · Warrenville
+        </div>
+      </div>
+  </div>
+  <div class="footer__bottom">
+    <span>&copy; 2026 D&amp;K Electric LLC. All rights reserved.</span>
+    <span>IL License #26-00034250 &nbsp;&middot;&nbsp; C10 Certified</span>
+  </div>
+
+  <div class="footer__bottom" style="border-top:none;padding-top:0;">
+    <span><a href="/es/privacidad">Política de privacidad</a> &nbsp;&middot;&nbsp; <a href="/es/terminos">Términos de uso</a> &nbsp;&middot;&nbsp; <a href="/es/accesibilidad">Accesibilidad</a></span>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav  = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+</script>
+<script src="/book.js" defer></script>
+</body>
+</html>

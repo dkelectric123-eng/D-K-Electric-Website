@@ -1128,3 +1128,29 @@ html.js .fade-up.visible { opacity: 1; transform: translateY(0); }
   white-space: nowrap;
   border: 0;
 }
+
+/* ============ BOOKING PAGE (/book, /es/reservar) ============ */
+.book { max-width: 720px; }
+.book__step { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+.book__step legend { margin-bottom: 10px; }
+.slots { display: flex; flex-wrap: wrap; gap: 8px; }
+.slot {
+  font: 700 15px/1 var(--font-h);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  min-height: 44px;
+  padding: 0 16px;
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.slot:hover { background: #F4F6F9; }
+.slot[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); }
+.slot:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.book__msg { min-height: 1.4em; margin: -8px 0 18px; font-size: 15px; color: var(--navy); }
+.book__msg--err { color: #B3261E; font-weight: 600; }
+.book__done { background: #F0FDF4; border: 1px solid #86EFAC; border-radius: 4px; padding: 24px; color: #166534; }
+.book__done-title { font: 800 1.3rem/1.2 var(--font-h); text-transform: uppercase; margin-bottom: 8px; }
+.book__done-when { font: 900 1.5rem/1.25 var(--font-h); color: var(--navy); margin-bottom: 10px; }

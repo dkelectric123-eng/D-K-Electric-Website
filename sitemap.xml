@@ -353,4 +353,20 @@
     <lastmod>2026-09-26</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://dkelectricllc.com/book</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dkelectricllc.com/book"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dkelectricllc.com/es/reservar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dkelectricllc.com/book"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dkelectricllc.com/es/reservar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dkelectricllc.com/book"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dkelectricllc.com/es/reservar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dkelectricllc.com/book"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

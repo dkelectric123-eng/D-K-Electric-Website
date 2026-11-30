@@ -1,0 +1,143 @@
+/* The booking page's back end: /api/book
+ *
+ *   GET  /api/book  → open times on the "KEEN | Estimate Visit" calendar, next 14 days
+ *   POST /api/book  → books one of them in Danny's GoHighLevel sub-account
+ *
+ * The visitor's browser only ever talks to dkelectricllc.com, so the CSP stays
+ * connect-src 'self' and no third party sets anything in the browser.
+ *
+ * Needs one environment variable on the Netlify site:
+ *
+ *   GHL_API_KEY   a Private Integration token for Danny's sub-account
+ *                 (scopes: calendars, calendars/events, contacts)   (secret)
+ *
+ * Without it GET returns no times and the page tells people to call. The page
+ * also sends every booking through the existing contact form, so Danny gets the
+ * same email whether or not GoHighLevel took it.
+ */
+const API = 'https://services.leadconnectorhq.com';
+const LOCATION_ID = 'wtr1yGZ6A2voCEVC5Ma9';
+const CALENDAR_NAME = 'KEEN | Estimate Visit';
+const TZ = 'America/Chicago';
+const DAYS = 14;
+
+export const config = {
+  path: '/api/book',
+  rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};
+
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  });
+
+async function ghl(path, init = {}) {
+  const res = await fetch(API + path, {
+    ...init,
+    headers: {
+      Authorization: 'Bearer ' + process.env.GHL_API_KEY,
+      Version: '2021-07-28',
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`GHL ${res.status} ${path.split('?')[0]}: ${text.slice(0, 300)}`);
+  return text ? JSON.parse(text) : {};
+}
+
+async function calendarId() {
+  const { calendars = [] } = await ghl(`/calendars/?locationId=${LOCATION_ID}`);
+  const cal = calendars.find((c) => c.name === CALENDAR_NAME);
+  if (!cal) throw new Error(`Calendar "${CALENDAR_NAME}" not found`);
+  return cal.id;
+}
+
+async function openSlots(calId) {
+  const now = Date.now();
+  const q = new URLSearchParams({
+    startDate: String(now),
+    endDate: String(now + DAYS * 864e5),
+    timezone: TZ,
+  });
+  const data = await ghl(`/calendars/${calId}/free-slots?${q}`);
+  // GHL answers { "2026-12-01": { slots: [iso, ...] }, ..., traceId }
+  const days = {};
+  for (const [day, v] of Object.entries(data)) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day) && v?.slots?.length) days[day] = v.slots;
+  }
+  return days;
+}
+
+const clean = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+
+export default async (req) => {
+  if (!process.env.GHL_API_KEY) {
+    console.log('GHL_API_KEY not set — booking is off, the page will say to call.');
+    return json({ days: {}, off: true }, req.method === 'GET' ? 200 : 503);
+  }
+
+  try {
+    const calId = await calendarId();
+
+    if (req.method === 'GET') return json({ days: await openSlots(calId) });
+    if (req.method !== 'POST') return json({ error: 'method' }, 405);
+
+    const b = await req.json().catch(() => ({}));
+    if (b.company) return json({ ok: true });               // honeypot: pretend, book nothing
+
+    const name = clean(b.name, 80);
+    const phone = clean(b.phone, 30);
+    const email = clean(b.email, 120);
+    const address = clean(b.address, 160);
+    const job = clean(b.job, 60);
+    const notes = clean(b.notes, 1000);
+    const start = clean(b.start, 40);
+
+    if (!name || phone.replace(/\D/g, '').length < 10 || !address || !start) {
+      return json({ error: 'missing' }, 400);
+    }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'email' }, 400);
+
+    // Only a time GHL itself offered right now. GHL checks again on create.
+    const days = await openSlots(calId);
+    if (!Object.values(days).flat().includes(start)) return json({ error: 'taken' }, 409);
+
+    const { contact } = await ghl('/contacts/upsert', {
+      method: 'POST',
+      body: JSON.stringify({
+        locationId: LOCATION_ID,
+        name,
+        phone,
+        ...(email && { email }),
+        address1: address,
+        source: 'dkelectricllc.com booking page',
+        tags: ['website booking'],
+      }),
+    });
+
+    const startMs = Date.parse(start);
+    const appt = await ghl('/calendars/events/appointments', {
+      method: 'POST',
+      body: JSON.stringify({
+        locationId: LOCATION_ID,
+        calendarId: calId,
+        contactId: contact.id,
+        startTime: start,
+        endTime: new Date(startMs + 60 * 60e3).toISOString(),
+        title: `Estimate visit — ${name}${job ? ' — ' + job : ''}`,
+        appointmentStatus: 'confirmed',
+        address,
+        description: [job && 'Job: ' + job, notes, 'Phone: ' + phone, email && 'Email: ' + email]
+          .filter(Boolean)
+          .join('\n'),
+      }),
+    });
+
+    return json({ ok: true, id: appt.id || appt.event?.id || null });
+  } catch (e) {
+    console.log('Booking error:', e.message);
+    return json({ error: 'ghl' }, 502);
+  }
+};
