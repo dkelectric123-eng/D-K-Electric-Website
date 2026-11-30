@@ -9,7 +9,7 @@
  * Needs one environment variable on the Netlify site:
  *
  *   GHL_API_KEY   a Private Integration token for Danny's sub-account
- *                 (scopes: calendars, calendars/events, contacts)   (secret)
+ *                 (scopes: calendars, calendars/events, contacts, opportunities)   (secret)
  *
  * Without it GET returns no times and the page tells people to call. The page
  * also sends every booking through the existing contact form, so Danny gets the
@@ -18,6 +18,8 @@
 const API = 'https://services.leadconnectorhq.com';
 const LOCATION_ID = 'wtr1yGZ6A2voCEVC5Ma9';
 const CALENDAR_NAME = 'KEEN | Estimate Visit';
+const PIPELINE_NAME = 'KEEN | Leads';
+const STAGE_NAME = 'Booked';
 const TZ = 'America/Chicago';
 const DAYS = 14;
 
@@ -134,6 +136,28 @@ export default async (req) => {
           .join('\n'),
       }),
     });
+
+    // Put the job in "Booked" on the KEEN | Leads pipeline. The visit is already
+    // on the calendar, so a failure here is logged, never shown to the customer.
+    try {
+      const { pipelines = [] } = await ghl(`/opportunities/pipelines?locationId=${LOCATION_ID}`);
+      const pipe = pipelines.find((p) => p.name === PIPELINE_NAME);
+      const stage = pipe?.stages?.find((st) => st.name === STAGE_NAME);
+      if (!stage) throw new Error(`Stage "${STAGE_NAME}" in "${PIPELINE_NAME}" not found`);
+      await ghl('/opportunities/upsert', {
+        method: 'POST',
+        body: JSON.stringify({
+          locationId: LOCATION_ID,
+          pipelineId: pipe.id,
+          pipelineStageId: stage.id,
+          contactId: contact.id,
+          name: `${name}${job ? ' — ' + job : ''}`,
+          status: 'open',
+        }),
+      });
+    } catch (e) {
+      console.log('Booked, but pipeline stage not set:', e.message);
+    }
 
     return json({ ok: true, id: appt.id || appt.event?.id || null });
   } catch (e) {
