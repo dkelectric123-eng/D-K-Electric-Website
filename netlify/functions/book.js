@@ -1,6 +1,6 @@
 /* The booking page's back end: /api/book
  *
- *   GET  /api/book  → open times on the "KEEN | Estimate Visit" calendar, next 14 days
+ *   GET  /api/book  → open times on the "… | Estimate Visit" calendar, next 14 days
  *   POST /api/book  → books one of them in Danny's GoHighLevel sub-account
  *
  * The visitor's browser only ever talks to dkelectricllc.com, so the CSP stays
@@ -17,7 +17,8 @@
  */
 const API = 'https://services.leadconnectorhq.com';
 const LOCATION_ID = 'wtr1yGZ6A2voCEVC5Ma9';
-const CALENDAR_NAME = 'KEEN | Estimate Visit';
+// Matched by the end of the name: the prefix was renamed once (KEEN → D&K Electric) and broke it.
+const CALENDAR_NAME = 'Estimate Visit';
 const PIPELINE_NAME = 'KEEN | Leads';
 const STAGE_NAME = 'Booked';
 const TZ = 'America/Chicago';
@@ -51,8 +52,8 @@ async function ghl(path, init = {}) {
 
 async function calendarId() {
   const { calendars = [] } = await ghl(`/calendars/?locationId=${LOCATION_ID}`);
-  const cal = calendars.find((c) => c.name === CALENDAR_NAME);
-  if (!cal) throw new Error(`Calendar "${CALENDAR_NAME}" not found`);
+  const cal = calendars.find((c) => c.name?.trim().endsWith(CALENDAR_NAME));
+  if (!cal) throw new Error(`No calendar ending "${CALENDAR_NAME}"`);
   return cal.id;
 }
 
