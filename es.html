@@ -179,7 +179,12 @@
 <!-- ============================================ -->
 <!-- HERO SECTION - Edit main headline and subtext here -->
 <!-- ============================================ -->
-<section class="hero" aria-labelledby="hero-h1">
+<section class="hero" aria-labelledby="hero-h1" data-xray-host>
+  <div class="hero__media xray" data-radius="170">
+    <img src="/assets/img/hero.webp" srcset="/assets/img/hero-sm.webp 900w, /assets/img/hero.webp 1920w" sizes="100vw" alt="" fetchpriority="high">
+    <div class="xray__plan xray__plan--auto" aria-hidden="true"><img src="/assets/img/hero.webp" alt=""></div>
+    <span class="xray__ring" aria-hidden="true"></span>
+  </div>
   <div class="hero__inner">
     <div>
       <div class="hero__eyebrow">Electricistas con licencia — condados de Kane y DuPage</div>
