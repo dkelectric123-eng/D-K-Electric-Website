@@ -14,7 +14,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/assets/logo-mark-navy.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" type="image/png" href="/assets/logo-mark-navy.png">
+  <meta name="theme-color" content="#0A0F17">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>D&K Electric LLC | Licensed Electricians — Kane & DuPage County, IL</title>
   <meta name="description" content="D&K Electric is a licensed, insured electrician in Batavia, IL. We do EV chargers, panel upgrades, troubleshooting, and more. Serving Kane County and DuPage County. Call 331-230-5878 for a free estimate." />
@@ -24,6 +26,7 @@
   <meta property="og:title" content="D&K Electric LLC — Licensed Electrician Kane & DuPage County IL" />
   <meta property="og:description" content="Licensed, insured electrician serving Kane and DuPage County, IL. EV chargers, panel upgrades, troubleshooting. Call 331-230-5878." />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="preload" as="image" href="/assets/img/hero.webp" imagesrcset="/assets/img/hero-sm.webp 900w, /assets/img/hero.webp 1920w" imagesizes="100vw">
 
   <!-- LocalBusiness Schema -->
   <script type="application/ld+json">
@@ -120,278 +123,241 @@
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <!-- ============================================ -->
 <!-- NAVIGATION - Edit logo and menu links here  -->
 <!-- ============================================ -->
 <header class="nav" role="banner">
   <div class="nav__inner">
-    <a aria-label='D&K Electric LLC Home' class='nav__logo' href='/' style='display:flex;align-items:center;gap:10px;text-decoration:none;'>
-      <img src="/assets/logo.png" alt="D&K Electric LLC logo" style="height:44px;width:auto;display:block;">
-      <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:#ffffff;letter-spacing:0.04em;text-transform:uppercase;">D&K ELECTRIC</span>
-    </a>
-    <nav class="nav__links" role="navigation" aria-label="Main">
-      <a class='active' href='/'>Home</a>
-      <a href='/services'>Services</a>
-      <a href='/service-areas'>Service Areas</a>
-      <a href='/about'>About</a>
-      <a href='/contact'>Contact</a>
-        <a href='/blog'>Blog</a>
-    </nav>
+    <a class="nav__logo" href="/" aria-label="D&amp;K Electric, Home"><img src="/assets/brand/mark.svg" alt="" width="36" height="36"><span class="brand-name">D<span>&amp;</span>K Electric</span></a>
+    <nav class="nav__links" role="navigation" aria-label="Main"><a href='/services'>Services</a><a href='/service-areas'>Service Areas</a><a href='/about'>About</a><a href='/blog'>Blog</a><a href='/contact'>Contact</a></nav>
     <div class="nav__cta">
-      <a href="tel:3312305878" class="btn btn--primary" aria-label="Call D&K Electric">Call 331-230-5878</a>
-        <a class='nav__lang' href='/es' lang='es' hreflang='es'>Español</a>
+      <a class="nav__phone" href="tel:3312305878">331-230-5878</a>
+      <a class="btn btn--primary" href="/book">Book a visit</a>
+      <a class='nav__lang' href='/es' lang='es' hreflang='es'>Español</a>
     </div>
-    <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
   </div>
   <nav class="nav__mobile" id="mobileNav" aria-label="Mobile navigation">
-    <a class='active' href='/'>Home</a>
-    <a href='/services'>Services</a>
-      <a href='/service-areas'>Service Areas</a>
-    <a href='/about'>About</a>
-    <a href='/contact'>Contact</a>
-      <a href='/book'>Book a Visit</a>
-        <a href='/blog'>Blog</a>
-    <a href="tel:3312305878" class="btn btn--primary">Call 331-230-5878</a>
-        <a class='nav__lang' href='/es' lang='es' hreflang='es'>Español</a>
-        
+    <a href="/">Home</a><a href='/services'>Services</a><a href='/service-areas'>Service Areas</a><a href='/about'>About</a><a href='/blog'>Blog</a><a href='/contact'>Contact</a>
+    <a class="btn btn--primary btn--lg" href="/book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a visit</a>
+    <a class="btn btn--secondary btn--lg" href="tel:3312305878"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call 331-230-5878</a>
+    <a class='nav__lang' href='/es' lang='es' hreflang='es'>Español</a>
   </nav>
 </header>
 
-<main>
+<main id="main">
 
-<!-- ============================================ -->
-<!-- HERO SECTION - Edit main headline and subtext here -->
-<!-- ============================================ -->
-<section class="hero" aria-labelledby="hero-h1">
+<!-- HERO. The photo is AI-generated mood, not one of Danny's jobs, so nothing here captions it as his work.
+     Video: drop a file at /assets/video/hero.mp4 and it plays over the photo on good connections. -->
+<section class="hero" aria-labelledby="hero-h1" data-xray-host>
+  <div class="hero__media xray" data-radius="170">
+    <img src="/assets/img/hero.webp" srcset="/assets/img/hero-sm.webp 900w, /assets/img/hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1072" fetchpriority="high">
+    <div class="xray__plan xray__plan--auto" aria-hidden="true"><img src="/assets/img/hero.webp" alt=""></div>
+    <span class="xray__ring" aria-hidden="true"></span>
+  </div>
   <div class="hero__inner">
-    <div>
-      <div class="hero__eyebrow">Licensed Electricians — Kane &amp; DuPage County</div>
-      <h1 class="hero__h1" id="hero-h1">We Fix It Right.<br>The First Time.</h1>
-      <p class="hero__sub">D&amp;K Electric handles everything from EV chargers to panel upgrades. Licensed, insured, and ready when you need us.</p>
-      <div class="hero__actions">
-        <a href="tel:3312305878" class="btn btn--primary btn--lg">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-          Call Now
-        </a>
-        <a class='btn btn--secondary btn--lg' href='/contact'>Get a Free Quote</a>
-      </div>
+    <p class="hero__eyebrow">Licensed electrician, Batavia IL</p>
+    <h1 class="hero__h1 rise" id="hero-h1"><span><span>We fix it right.</span></span><span><span><em>The first time.</em></span></span></h1>
+    <p class="hero__sub">Panels, EV chargers, troubleshooting and wiring across Kane and DuPage County. Book a visit online, or call Dany.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn--lg" href="/book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a visit</a>
+      <a class="btn btn--secondary btn--lg" href="tel:3312305878"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>331-230-5878</a>
     </div>
+  </div>
+  <div class="hero__meta" aria-hidden="true"><span>IL LICENSE <b>#26-00034250</b></span><span>MOVE YOUR CURSOR OVER THE PHOTO</span></div>
+</section>
 
-    <div class="hero__photo">
-      <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80" alt="Electrician working on an electrical panel" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
-    </div>
-
+<!-- PROOF. Every number here is on file: rating and count read off his Google profile 2026-09-25,
+     20+ years and 500+ jobs are Danny's own claims (see docs/FINDINGS.md). Update the count when it grows. -->
+<section class="proof" aria-label="At a glance">
+  <div class="proof__inner">
+    <div class="proof__item"><div class="proof__num">5.0<small>&#9733;</small></div><div class="proof__label"><a href="https://www.google.com/maps/place/?q=place_id:ChIJryvw4lc9EYURi2TxqdPwu2Y" rel="noopener" target="_blank">16 Google reviews</a></div></div>
+    <div class="proof__item"><div class="proof__num">20+</div><div class="proof__label">Years in the trade</div></div>
+    <div class="proof__item"><div class="proof__num">500+</div><div class="proof__label">Jobs completed</div></div>
+    <div class="proof__item"><div class="proof__num">2022</div><div class="proof__label">Family owned since</div></div>
   </div>
 </section>
 
-<!-- ============================================ -->
-<!-- TRUST BAR - Edit trust badges and credentials here -->
-<!-- ============================================ -->
-<div class="trust-bar" aria-label="Trust badges">
-  <div class="trust-bar__inner">
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-      Licensed #26-00034250
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-      Insured &amp; Bonded
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-      Emergency Service 24/7
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      Family Owned &amp; Operated
+<!-- THE JOURNEY: how a job goes, told as you scroll -->
+<section class="section" aria-labelledby="how-h2">
+  <div class="container">
+    <h2 class="section-title reveal" id="how-h2">How a job goes, start to finish.</h2>
+    <div class="journey">
+      <div class="journey__visual" aria-hidden="true">
+        <div class="frame is-active"><img src="/assets/img/troubleshooting.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/hero.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/commercial.webp" alt="" loading="lazy"></div>
+        <div class="frame"><img src="/assets/img/residential.webp" alt="" loading="lazy"></div>
+        <span class="journey__count">1 / 4</span>
+      </div>
+      <ol class="journey__steps" style="list-style:none">
+        <li class="step is-active">
+          <img class="step__img" src="/assets/img/troubleshooting-sm.webp" alt="" loading="lazy">
+          <span class="step__k">You reach out</span>
+          <h3>Pick a time, or just call.</h3>
+          <p>Book a visit on the calendar in about a minute, or call 331-230-5878. Dany picks up. If he is on a job, he calls you back.</p>
+        </li>
+        <li class="step">
+          <img class="step__img" src="/assets/img/hero-sm.webp" alt="" loading="lazy">
+          <span class="step__k">He comes out</span>
+          <h3>A look in person and a straight price.</h3>
+          <p>Dany looks at the job himself, explains what he finds, and gives you a fair price before any work starts. No runaround.</p>
+        </li>
+        <li class="step">
+          <img class="step__img" src="/assets/img/commercial-sm.webp" alt="" loading="lazy">
+          <span class="step__k">The work</span>
+          <h3>Done to code, permitted where it needs to be.</h3>
+          <p>A licensed Illinois electrician does the work. When the job needs a permit, it gets one, and on a panel upgrade we coordinate the ComEd side too.</p>
+        </li>
+        <li class="step">
+          <img class="step__img" src="/assets/img/residential-sm.webp" alt="" loading="lazy">
+          <span class="step__k">Finished</span>
+          <h3>Inspected, cleaned up, on record.</h3>
+          <p>Permitted work gets inspected, so it holds up when you sell the house or make an insurance claim. You get the lights on and a clean site.</p>
+        </li>
+      </ol>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ============================================ -->
-<!-- SERVICES PREVIEW - Add or remove service cards here -->
-<!-- ============================================ -->
+<!-- SERVICES: six services, six tiles -->
 <section class="section section--alt" aria-labelledby="services-h2">
   <div class="container">
-    <div class="fade-up">
-      <span class="eyebrow">Our Services</span>
-      <h2 class="section-title" id="services-h2">What We Do</h2>
-      <p class="section-sub">From simple repairs to full commercial jobs — we handle it all.</p>
-    </div>
-
-    <div class="cards-grid">
-
-      <!-- Troubleshooting — featured -->
-      <div class="card card--featured fade-up delay-1">
-        <div class="card__badge">Most Requested</div>
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </div>
-        <h3 class="card__title">Electrical Troubleshooting</h3>
-        <p class="card__desc">Breakers tripping? Outlets not working? We find the problem fast and fix it right.</p>
-        <a class='card__link' href='/services/electrical-troubleshooting'>Learn More<span class="sr-only"> about electrical troubleshooting</span> &rarr;</a>
-      </div>
-
-      <div class="card fade-up delay-2">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="14" rx="1"/><path d="M18 12h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M6 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
-        </div>
-        <h3 class="card__title">EV Charger Installation</h3>
-        <p class="card__desc">We install Level 2 chargers at home or work. Permit-ready and done right.</p>
-        <a class='card__link' href='/services/ev-charger-installation'>Learn More<span class="sr-only"> about EV charger installation</span> &rarr;</a>
-      </div>
-
-      <div class="card fade-up delay-3">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        </div>
-        <h3 class="card__title">Panel Upgrades</h3>
-        <p class="card__desc">Old panel holding you back? We upgrade to 200 amp and bring it up to code.</p>
-        <a class='card__link' href='/services/panel-upgrades'>Learn More<span class="sr-only"> about panel upgrades</span> &rarr;</a>
-      </div>
-
-      <div class="card fade-up delay-1">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        </div>
-        <h3 class="card__title">Residential Wiring</h3>
-        <p class="card__desc">New outlets, lighting, full rewires. We take care of your home like it's our own.</p>
-        <a class='card__link' href='/services/residential-wiring'>Learn More<span class="sr-only"> about residential wiring</span> &rarr;</a>
-      </div>
-
-      <div class="card fade-up delay-2">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
-        </div>
-        <h3 class="card__title">Commercial Electrical</h3>
-        <p class="card__desc">We work with business owners and contractors to get the job done on time.</p>
-        <a class='card__link' href='/services/commercial-electrical'>Learn More<span class="sr-only"> about commercial electrical work</span> &rarr;</a>
-      </div>
-
-      <div class="card fade-up delay-3">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M20 12h-2M17.66 17.66l-1.41-1.41M12 20v-2M6.34 17.66l1.41-1.41M4 12h2M6.34 6.34l1.41 1.41"/></svg>
-        </div>
-        <h3 class="card__title">Industrial Electrical</h3>
-        <p class="card__desc">Machine wiring, 3-phase power, and industrial installs done safely and on schedule.</p>
-        <a class='card__link' href='/services/industrial-electrical'>Learn More<span class="sr-only"> about industrial electrical work</span> &rarr;</a>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!-- WHY CHOOSE US - Edit selling points and stats here -->
-<!-- ============================================ -->
-<section class="section" aria-labelledby="why-h2">
-  <div class="why-inner">
-    <div class="fade-up">
-      <span class="eyebrow">Why Choose Us</span>
-      <h2 class="section-title" id="why-h2">Why Homeowners and Contractors Choose Us</h2>
-      <div class="why-list">
-        <div class="why-item">
-          <div class="why-check" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <p><strong>Quality work.</strong> We don't cut corners. Every job is done to code and done clean.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-check" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <p><strong>Licensed and insured.</strong> Illinois license #26-00034250. Fully insured and bonded on every job.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-check" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <p><strong>Local to Kane and DuPage County.</strong> We live here. We serve here. We know these communities.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-check" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <p><strong>Available for emergencies.</strong> Electrical problems don't wait. Neither do we. We're here 24/7.</p>
-        </div>
-      </div>
-      <a class='btn btn--secondary' href='/about' style='margin-top:32px;'>Learn More About Us</a>
-    </div>
-
-    <div class="stats-grid fade-up delay-2">
-      <div class="stat-card">
-        <div class="stat-card__num">20+</div>
-        <div class="stat-card__label">Years of Experience. In business since 2022.</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card__num">500+</div>
-        <div class="stat-card__label">Jobs Completed</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card__num">&#10003;</div>
-        <div class="stat-card__label">Licensed &amp; Insured</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card__num">24/7</div>
-        <div class="stat-card__label">Emergency Service</div>
-      </div>
+    <h2 class="section-title reveal" id="services-h2">What we do.</h2>
+    <p class="section-sub reveal">From a dead outlet to a 3-phase machine install. Homes, businesses and shops across the Fox Valley.</p>
+    <div class="bento">
+      <a class="tile tile--a reveal" href="/services/electrical-troubleshooting">
+        <img src="/assets/img/troubleshooting.webp" alt="" loading="lazy">
+        <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Electrical troubleshooting</h3>
+        <p>Breakers tripping, outlets dead, lights flickering. We find the cause and fix it right. Our most requested job.</p>
+      </a>
+      <a class="tile tile--b reveal delay-1" href="/services/panel-upgrades">
+        <img src="/assets/img/hero-sm.webp" alt="" loading="lazy" style="object-position:55% 50%">
+        <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Panel upgrades</h3>
+        <p>200 amp service, old and unsafe panels replaced, sub-panels. Permit included.</p>
+      </a>
+      <a class="tile tile--c reveal" href="/services/ev-charger-installation">
+        <img src="/assets/img/ev-sm.webp" alt="" loading="lazy">
+        <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>EV chargers</h3>
+        <p>Level 2 chargers at home or work, with the panel checked first.</p>
+      </a>
+      <a class="tile tile--d reveal delay-1" href="/services/residential-wiring">
+        <img src="/assets/img/residential-sm.webp" alt="" loading="lazy">
+        <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Residential wiring</h3>
+        <p>New outlets, lighting, fans, rewires. We treat your home like our own.</p>
+      </a>
+      <a class="tile tile--e reveal" href="/services/commercial-electrical">
+        <img src="/assets/img/commercial-sm.webp" alt="" loading="lazy">
+        <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Commercial</h3>
+        <p>Build-outs, lighting and service work for owners and general contractors.</p>
+      </a>
+      <a class="tile tile--f reveal delay-1" href="/services/industrial-electrical">
+        <img src="/assets/img/industrial-sm.webp" alt="" loading="lazy">
+        <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Industrial</h3>
+        <p>Machine wiring, motor controls, 3-phase power and conduit.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ============================================ -->
-<!-- TESTIMONIALS - Replace customer quotes here -->
-<!-- ============================================ -->
-<section class="section section--alt" aria-labelledby="reviews-h2">
-  <div class="container">
-    <div class="fade-up">
-      <span class="eyebrow">Customer Reviews</span>
-      <h2 class="section-title" id="reviews-h2">What Our Customers Say</h2>
-      <p class="section-sub">Real reviews from real people in Kane and DuPage County.</p>
+<!-- X-RAY SHOWCASE -->
+<section class="showcase section" aria-labelledby="xray-h2" style="padding-bottom:0">
+  <div class="showcase__copy">
+    <h2 class="section-title reveal" id="xray-h2">Every job starts as a plan.</h2>
+    <p class="section-sub reveal" style="margin-bottom:0">The finished work is the part you see. The part we care about is behind the wall. Run your cursor over the garage, or tap it on a phone.</p>
+  </div>
+  <div class="xray" data-radius="190" style="margin-top:48px">
+    <img src="/assets/img/ev.webp" srcset="/assets/img/ev-sm.webp 900w, /assets/img/ev.webp 1920w" sizes="100vw" alt="A garage at night with an electric car plugged into a wall charger" loading="lazy">
+    <div class="xray__plan xray__plan--auto" aria-hidden="true"><img src="/assets/img/ev.webp" alt="" loading="lazy"></div>
+    <span class="xray__ring" aria-hidden="true"></span>
+    <span class="xray__hint" aria-hidden="true">Illustration</span>
+  </div>
+</section>
+
+<!-- REVIEWS: real Google reviews, word for word. Do not edit their wording. -->
+<section class="section" aria-labelledby="reviews-h2">
+  <div class="container reviews">
+    <div class="reviews__score reveal">
+      <h2 class="section-title" id="reviews-h2">What customers say.</h2>
+      <div class="reviews__big">5.0</div>
+      <div class="reviews__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="reviews__src">16 reviews on Google, counted September 2026.<br><a href="https://www.google.com/maps/place/?q=place_id:ChIJryvw4lc9EYURi2TxqdPwu2Y" rel="noopener" target="_blank">Read them all on Google &#8599;</a></p>
     </div>
-    <div class="reviews-grid">
-
-      <div class="review-card fade-up delay-1">
-        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="review-text">"This is the only company who were able to book us same day!!! Very punctual and professional. Daniel listened to our concerns and explained everything that needed to be done, he even took the time to walk us through other issues. His explanation, patience and skills set for electricity is top notch and I highly recommend him to everyone. He also provided two quotes for the job which we truly appreciated. We will rely on him for different projects from now! Thank you for making my home look brand new again!!!!"</p>
-        <div class="review-author__name">Luel Ar</div>
-        <div class="review-author__meta">Kane County, IL &mdash; Residential</div>
-      </div>
-
-      <div class="review-card fade-up delay-2">
-        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="review-text">"Great service! He did the electrical for an above ground pool. Very professional and honest! Highly recommend!"</p>
-        <div class="review-author__name">Leslie Dominguez</div>
-        <div class="review-author__meta">Kane County, IL &mdash; Pool Electrical</div>
-      </div>
-
-      <div class="review-card fade-up delay-3">
-        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="review-text">"I highly recommend DKElectric, the owner Daniel and his crew are incredible professional and pleasure to work with. Fair and accessible cost with no surprise price increases. Reliable and honest."</p>
-        <div class="review-author__name">Juan Crespo</div>
-        <div class="review-author__meta">Kane County, IL &mdash; Residential</div>
-      </div>
-
+    <div class="reviews__list">
+      <figure class="quote reveal">
+        <blockquote><p>&ldquo;This is the only company who were able to book us same day!!! Very punctual and professional. Daniel listened to our concerns and explained everything that needed to be done, he even took the time to walk us through other issues. His explanation, patience and skills set for electricity is top notch and I highly recommend him to everyone. He also provided two quotes for the job which we truly appreciated. We will rely on him for different projects from now! Thank you for making my home look brand new again!!!!&rdquo;</p></blockquote>
+        <footer><b>Luel Ar</b><span>Google review</span></footer>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>&ldquo;I highly recommend DKElectric, the owner Daniel and his crew are incredible professional and pleasure to work with. Fair and accessible cost with no surprise price increases. Reliable and honest.&rdquo;</p></blockquote>
+        <footer><b>Juan Crespo</b><span>Google review</span></footer>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>&ldquo;Great service! He did the electrical for an above ground pool. Very professional and honest! Highly recommend!&rdquo;</p></blockquote>
+        <footer><b>Leslie Dominguez</b><span>Google review</span></footer>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============================================ -->
-<!-- CTA BANNER - Edit call-to-action text and phone here -->
-<!-- ============================================ -->
-<section class="cta-banner" aria-label="Call to action">
+<!-- SERVICE AREA -->
+<section class="section section--alt" aria-labelledby="area-h2">
+  <div class="container area">
+    <div class="reveal">
+      <h2 class="section-title" id="area-h2">Based in Batavia. Working the Fox Valley.</h2>
+      <p class="section-sub">Kane County and DuPage County. If you are not sure we cover you, call and ask.</p>
+      <ul class="towns">
+        <li><a href="/service-areas/batavia">Batavia</a></li>
+        <li><a href="/service-areas/geneva">Geneva</a></li>
+        <li><a href="/service-areas/st-charles">St. Charles</a></li>
+        <li><a href="/service-areas/aurora">Aurora</a></li>
+        <li><span>Naperville</span></li>
+        <li><span>Elgin</span></li>
+        <li><span>Wheaton</span></li>
+        <li><span>Warrenville</span></li>
+      </ul>
+    </div>
+    <!-- A diagram, not a map: rough relative positions of the towns around the Batavia shop. -->
+    <div class="map reveal delay-1" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing=".08em">
+        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="rgb(160 210 255 / .12)"/></pattern></defs>
+        <rect width="400" height="400" fill="url(#g)"/>
+        <g stroke="rgb(160 210 255 / .35)" stroke-dasharray="3 5"><circle cx="190" cy="215" r="70"/><circle cx="190" cy="215" r="140"/></g>
+        <path d="M160 40 C175 120 178 170 186 215 S205 320 215 390" stroke="rgb(120 170 230 / .5)" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#EEF2F7">
+          <circle cx="190" cy="215" r="6" fill="#FFC21A"/><text x="202" y="219" fill="#FFC21A">BATAVIA</text>
+          <circle cx="183" cy="170" r="4"/><text x="118" y="174">GENEVA</text>
+          <circle cx="180" cy="125" r="4"/><text x="92" y="129">ST. CHARLES</text>
+          <circle cx="200" cy="300" r="4"/><text x="212" y="304">AURORA</text>
+          <circle cx="155" cy="35" r="3.5" fill="#8EA0B6"/><text x="166" y="39" fill="#8EA0B6">ELGIN</text>
+          <circle cx="300" cy="290" r="3.5" fill="#8EA0B6"/><text x="280" y="314" fill="#8EA0B6">NAPERVILLE</text>
+          <circle cx="320" cy="200" r="3.5" fill="#8EA0B6"/><text x="300" y="186" fill="#8EA0B6">WHEATON</text>
+          <circle cx="262" cy="230" r="3.5" fill="#8EA0B6"/><text x="240" y="252" fill="#8EA0B6">WARRENVILLE</text>
+        </g>
+        <text x="16" y="386" fill="#8EA0B6">FOX RIVER</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner" aria-label="Book a visit">
   <div class="cta-banner__inner">
     <div>
-      <h2 class="cta-banner__headline">Ready to get started?</h2>
-      <p class="cta-banner__sub">Call us today for a free estimate. No pressure. No obligation.</p>
+      <h2 class="cta-banner__headline">Got a job? Let&rsquo;s get it on the calendar.</h2>
+      <p class="cta-banner__sub">Pick a time online and Dany comes out to look. Or call, and you talk to him, not a call center.</p>
     </div>
     <div class="cta-banner__right">
-      <a href="tel:3312305878" class="cta-banner__phone" aria-label="Call 331-230-5878">331-230-5878</a>
-      <a href="tel:3312305878" class="btn btn--white">Call Now</a>
+      <a class="btn btn--lg" href="/book">Book a visit</a>
+      <a href="tel:3312305878" class="cta-banner__phone">331-230-5878</a>
     </div>
   </div>
 </section>
@@ -404,66 +370,35 @@
 <footer class="footer" role="contentinfo">
   <div class="footer__inner">
     <div>
-      <div class="footer__logo">D<span>&</span>K ELECTRIC</div>
-      <p class="footer__tagline">Licensed, insured electrician serving Kane County and DuPage County, Illinois. Based in Batavia. Serving the whole Fox Valley.</p>
+      <div class="footer__logo"><img src="/assets/brand/mark.svg" alt="" width="36" height="36"><span class="brand-name">D<span>&amp;</span>K Electric</span></div>
+      <p class="footer__tagline">Licensed, insured electrician serving Kane and DuPage County, Illinois. Based in Batavia. Serving the whole Fox Valley.</p>
       <div class="footer__contact">
         <a href="tel:3312305878">331-230-5878</a>
         <a href="mailto:dkelectric123@gmail.com">dkelectric123@gmail.com</a>
-        <a>Batavia, IL 60510</a>
-        <a>Mon–Fri 8am–4pm &nbsp;|&nbsp; Emergency: 24/7</a>
+        <span>Batavia, IL 60510</span>
+        <span>Mon-Fri 8am-4pm. Emergencies 24/7.</span>
       </div>
     </div>
     <div>
       <div class="footer__heading">Pages</div>
-      <ul class="footer__links">
-        <li><a href='/'>Home</a></li>
-        <li><a href='/services'>Services</a>
-      <a href='/service-areas'>Service Areas</a></li>
-        <li><a href='/about'>About</a></li>
-        <li><a href='/contact'>Contact</a></li>
-        <li><a href='/book'>Book a Visit</a></li>
-      </ul>
+      <ul class="footer__links"><li><a href='/'>Home</a></li><li><a href='/services'>Services</a></li><li><a href='/service-areas'>Service Areas</a></li><li><a href='/about'>About</a></li><li><a href='/blog'>Blog</a></li><li><a href='/contact'>Contact</a></li><li><a href='/book'>Book a visit</a></li></ul>
     </div>
     <div>
-      <div class="footer__heading"><a href="/service-areas" style="color:inherit;">Service Areas</a></div>
-        <div class="footer__cities">
-          <strong>Fox Valley</strong>
-          <a href='/service-areas/batavia' style='color:inherit;'>Batavia</a> · <a href='/service-areas/geneva' style='color:inherit;'>Geneva</a> · <a href='/service-areas/st-charles' style='color:inherit;'>St. Charles</a> · <a href='/service-areas/aurora' style='color:inherit;'>Aurora</a>
-        </div>
-        <div class="footer__cities" style="margin-top:14px;">
-          <strong>Also serving</strong>
-          Elgin · South Elgin<br>Naperville · Wheaton · Lisle<br>Downers Grove · Warrenville
-        </div>
-      </div>
+      <div class="footer__heading"><a href="/service-areas">Service areas</a></div>
+      <div class="footer__cities"><strong>Fox Valley</strong><a href='/service-areas/batavia'>Batavia</a> · <a href='/service-areas/geneva'>Geneva</a> · <a href='/service-areas/st-charles'>St. Charles</a> · <a href='/service-areas/aurora'>Aurora</a></div>
+      <div class="footer__cities" style="margin-top:16px;"><strong>Also serving</strong>Elgin · South Elgin · Naperville · Wheaton · Lisle · Downers Grove · Warrenville</div>
+    </div>
   </div>
+  <div class="footer__big" aria-hidden="true">D&amp;K Electric</div>
   <div class="footer__bottom">
-    <span>&copy; 2026 D&amp;K Electric LLC. All rights reserved.</span>
-    <span>IL License #26-00034250 &nbsp;&middot;&nbsp; C10 Certified</span>
+    <span>&copy; <span data-year>2026</span> D&amp;K Electric LLC. All rights reserved.</span>
+    <span>IL License #26-00034250 &nbsp; C10 Certified</span>
   </div>
-
-  <div class="footer__bottom" style="border-top:none;padding-top:0;">
-    <span><a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms of Use</a> &nbsp;&middot;&nbsp; <a href="/accessibility">Accessibility</a></span>
-  </div>
+  <div class="footer__bottom"><span><a href="/privacy">Privacy Policy</a> &nbsp; <a href="/terms">Terms of Use</a> &nbsp; <a href="/accessibility">Accessibility</a></span></div>
 </footer>
+<div class="mbar"><a class="btn btn--secondary" href="tel:3312305878"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a><a class="btn btn--primary" href="/book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a visit</a></div>
 
-<script>
-  // Hamburger
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav  = document.getElementById('mobileNav');
-  hamburger.addEventListener('click', () => {
-    const open = hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', open);
-  });
-
-  // Scroll animations
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
-</script>
+<script src="/site.js" defer></script>
 <script src="/kv.js" defer></script>
 </body>
 </html>

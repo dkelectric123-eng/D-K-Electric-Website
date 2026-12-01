@@ -11,7 +11,9 @@
   <meta property="og:title" content="Residential Wiring | D&amp;K Electric LLC" />
   <meta property="og:description" content="Outlets, lighting, ceiling fans, whole-home rewires and new construction wiring across Kane and DuPage County, IL. Licensed and insured. Call D&amp;K Electric on 331-230-5878." />
   <meta property="og:url" content="https://dkelectricllc.com/services/residential-wiring" />
-  <link rel="icon" type="image/png" href="/assets/logo-mark-navy.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" type="image/png" href="/assets/logo-mark-navy.png">
+  <meta name="theme-color" content="#0A0F17">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/style.css" />
@@ -123,46 +125,29 @@
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="nav" role="banner">
   <div class="nav__inner">
-    <a aria-label='D&K Electric LLC Home' class='nav__logo' href='/' style='display:flex;align-items:center;gap:10px;text-decoration:none;'>
-      <img src="/assets/logo.png" alt="D&K Electric LLC logo" style="height:44px;width:auto;display:block;">
-      <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:#ffffff;letter-spacing:0.04em;text-transform:uppercase;">D&K ELECTRIC</span>
-    </a>
-    <nav class="nav__links" role="navigation" aria-label="Main">
-      <a href='/'>Home</a>
-      <a class='active' href='/services'>Services</a>
-      <a href='/service-areas'>Service Areas</a>
-      <a href='/about'>About</a>
-      <a href='/contact'>Contact</a>
-        <a href='/blog'>Blog</a>
-      
-    </nav>
+    <a class="nav__logo" href="/" aria-label="D&amp;K Electric, Home"><img src="/assets/brand/mark.svg" alt="" width="36" height="36"><span class="brand-name">D<span>&amp;</span>K Electric</span></a>
+    <nav class="nav__links" role="navigation" aria-label="Main"><a href='/services' class='active' aria-current='page'>Services</a><a href='/service-areas'>Service Areas</a><a href='/about'>About</a><a href='/blog'>Blog</a><a href='/contact'>Contact</a></nav>
     <div class="nav__cta">
-      <a href="tel:3312305878" class="btn btn--primary" aria-label="Call D&K Electric">Call 331-230-5878</a>
-        <a class='nav__lang' href='/es/servicios/cableado-residencial' lang='es' hreflang='es'>Español</a>
+      <a class="nav__phone" href="tel:3312305878">331-230-5878</a>
+      <a class="btn btn--primary" href="/book">Book a visit</a>
+      <a class='nav__lang' href='/es/servicios/cableado-residencial' lang='es' hreflang='es'>Español</a>
     </div>
-    <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
   </div>
   <nav class="nav__mobile" id="mobileNav" aria-label="Mobile navigation">
-    <a href='/'>Home</a>
-      <a class='active' href='/services'>Services</a>
-      <a href='/service-areas'>Service Areas</a>
-      <a href='/about'>About</a>
-      <a href='/contact'>Contact</a>
-      <a href='/book'>Book a Visit</a>
-        <a href='/blog'>Blog</a>
-      
-    <a href="tel:3312305878" class="btn btn--primary">Call 331-230-5878</a>
-        <a class='nav__lang' href='/es/servicios/cableado-residencial' lang='es' hreflang='es'>Español</a>
-        
+    <a href="/">Home</a><a href='/services' class='active' aria-current='page'>Services</a><a href='/service-areas'>Service Areas</a><a href='/about'>About</a><a href='/blog'>Blog</a><a href='/contact'>Contact</a>
+    <a class="btn btn--primary btn--lg" href="/book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a visit</a>
+    <a class="btn btn--secondary btn--lg" href="tel:3312305878"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call 331-230-5878</a>
+    <a class='nav__lang' href='/es/servicios/cableado-residencial' lang='es' hreflang='es'>Español</a>
   </nav>
 </header>
 
-<main>
+<main id="main">
 
 <section class="page-hero" aria-labelledby="page-h1">
   <div class="page-hero__inner">
@@ -298,64 +283,36 @@
 <footer class="footer" role="contentinfo">
   <div class="footer__inner">
     <div>
-      <div class="footer__logo">D<span>&</span>K ELECTRIC</div>
-      <p class="footer__tagline">Licensed, insured electrician serving Kane County and DuPage County, Illinois. Based in Batavia. Serving the whole Fox Valley.</p>
+      <div class="footer__logo"><img src="/assets/brand/mark.svg" alt="" width="36" height="36"><span class="brand-name">D<span>&amp;</span>K Electric</span></div>
+      <p class="footer__tagline">Licensed, insured electrician serving Kane and DuPage County, Illinois. Based in Batavia. Serving the whole Fox Valley.</p>
       <div class="footer__contact">
         <a href="tel:3312305878">331-230-5878</a>
         <a href="mailto:dkelectric123@gmail.com">dkelectric123@gmail.com</a>
-        <a>Batavia, IL 60510</a>
-        <a>Mon–Fri 8am–4pm &nbsp;|&nbsp; Emergency: 24/7</a>
+        <span>Batavia, IL 60510</span>
+        <span>Mon-Fri 8am-4pm. Emergencies 24/7.</span>
       </div>
     </div>
     <div>
-      <div class="footer__heading">Services</div>
-      <ul class="footer__links">
-        <li><a href='/services/electrical-troubleshooting'>Electrical Troubleshooting</a></li>
-        <li><a href='/services/ev-charger-installation'>EV Charger Installation</a></li>
-        <li><a href='/services/panel-upgrades'>Panel Upgrades</a></li>
-        <li><a href='/services/residential-wiring'>Residential Wiring</a></li>
-        <li><a href='/services/commercial-electrical'>Commercial Electrical</a></li>
-        <li><a href='/services/industrial-electrical'>Industrial Electrical</a></li>
-      </ul>
+      <div class="footer__heading">Pages</div>
+      <ul class="footer__links"><li><a href='/'>Home</a></li><li><a href='/services'>Services</a></li><li><a href='/service-areas'>Service Areas</a></li><li><a href='/about'>About</a></li><li><a href='/blog'>Blog</a></li><li><a href='/contact'>Contact</a></li><li><a href='/book'>Book a visit</a></li></ul>
     </div>
     <div>
-      <div class="footer__heading"><a href="/service-areas" style="color:inherit;">Service Areas</a></div>
-        <div class="footer__cities">
-          <strong>Fox Valley</strong>
-          <a href='/service-areas/batavia' style='color:inherit;'>Batavia</a> · <a href='/service-areas/geneva' style='color:inherit;'>Geneva</a> · <a href='/service-areas/st-charles' style='color:inherit;'>St. Charles</a> · <a href='/service-areas/aurora' style='color:inherit;'>Aurora</a>
-        </div>
-        <div class="footer__cities" style="margin-top:14px;">
-          <strong>Also serving</strong>
-          Elgin · South Elgin<br>Naperville · Wheaton · Lisle<br>Downers Grove · Warrenville
-        </div>
-      </div>
+      <div class="footer__heading"><a href="/service-areas">Service areas</a></div>
+      <div class="footer__cities"><strong>Fox Valley</strong><a href='/service-areas/batavia'>Batavia</a> · <a href='/service-areas/geneva'>Geneva</a> · <a href='/service-areas/st-charles'>St. Charles</a> · <a href='/service-areas/aurora'>Aurora</a></div>
+      <div class="footer__cities" style="margin-top:16px;"><strong>Also serving</strong>Elgin · South Elgin · Naperville · Wheaton · Lisle · Downers Grove · Warrenville</div>
+    </div>
   </div>
+  <div class="footer__big" aria-hidden="true">D&amp;K Electric</div>
   <div class="footer__bottom">
-    <span>&copy; 2026 D&amp;K Electric LLC. All rights reserved.</span>
-    <span>IL License #26-00034250 &nbsp;&middot;&nbsp; C10 Certified</span>
+    <span>&copy; <span data-year>2026</span> D&amp;K Electric LLC. All rights reserved.</span>
+    <span>IL License #26-00034250 &nbsp; C10 Certified</span>
   </div>
-
-  <div class="footer__bottom" style="border-top:none;padding-top:0;">
-    <span><a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms of Use</a> &nbsp;&middot;&nbsp; <a href="/accessibility">Accessibility</a></span>
-  </div>
+  <div class="footer__bottom"><span><a href="/privacy">Privacy Policy</a> &nbsp; <a href="/terms">Terms of Use</a> &nbsp; <a href="/accessibility">Accessibility</a></span></div>
 </footer>
+<div class="mbar"><a class="btn btn--secondary" href="tel:3312305878"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a><a class="btn btn--primary" href="/book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a visit</a></div>
 
-<script>
-const hamburger = document.getElementById('hamburger');
-const mobileNav  = document.getElementById('mobileNav');
-hamburger.addEventListener('click', () => {
-  const open = hamburger.classList.toggle('open');
-  mobileNav.classList.toggle('open', open);
-  hamburger.setAttribute('aria-expanded', open);
-});
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
-</script>
 
+<script src="/site.js" defer></script>
 <script src="/kv.js" defer></script>
 </body>
 </html>

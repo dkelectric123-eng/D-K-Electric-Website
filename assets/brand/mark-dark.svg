@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="D&amp;K Electric">
+  <!-- Interim mark (Nov 2026) until the brand designer delivers. The bolt is carried over from the original fist-and-lightning logo. Swap this one file to rebrand every page. -->
+  <rect x="3" y="3" width="42" height="42" fill="none" stroke="#0A0F17" stroke-width="2"/>
+  <path d="M3 13V3h10M35 3h10v10M45 35v10H35M13 45H3V35" fill="none" stroke="#FFC21A" stroke-width="2"/>
+  <path d="M27.5 7 13 27h9.5L19 41l16-21.5h-9.8L27.5 7z" fill="#FFC21A"/>
+</svg>
