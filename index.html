@@ -14,7 +14,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon-64.png" type="image/png">
+  <link rel="alternate icon" type="image/png" href="/assets/logo-mark-navy.png">
+  <meta name="theme-color" content="#0A0F17">
   <link rel="alternate icon" type="image/png" href="/assets/logo-mark-navy.png">
   <meta name="theme-color" content="#0A0F17">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +28,7 @@
   <meta property="og:title" content="D&K Electric LLC — Licensed Electrician Kane & DuPage County IL" />
   <meta property="og:description" content="Licensed, insured electrician serving Kane and DuPage County, IL. EV chargers, panel upgrades, troubleshooting. Call 331-230-5878." />
   <link rel="stylesheet" href="/style.css" />
-  <link rel="preload" as="image" href="/assets/img/hero.webp" imagesrcset="/assets/img/hero-sm.webp 900w, /assets/img/hero.webp 1920w" imagesizes="100vw">
+  <link rel="preload" as="image" href="/assets/img/shop-before.webp" imagesrcset="/assets/img/shop-before-sm.webp 900w, /assets/img/shop-before.webp 1920w" imagesizes="100vw">
 
   <!-- LocalBusiness Schema -->
   <script type="application/ld+json">
@@ -131,7 +133,7 @@
 <!-- ============================================ -->
 <header class="nav" role="banner">
   <div class="nav__inner">
-    <a class="nav__logo" href="/" aria-label="D&amp;K Electric, Home"><img src="/assets/brand/mark.svg" alt="" width="36" height="36"><span class="brand-name">D<span>&amp;</span>K Electric</span></a>
+    <a class="nav__logo" href="/" aria-label="D&amp;K Electric, Home"><img src="/assets/brand/mark.png" alt="" width="40" height="40"><span class="brand-name">D<span>&amp;</span>K Electric</span></a>
     <nav class="nav__links" role="navigation" aria-label="Main"><a href='/services'>Services</a><a href='/service-areas'>Service Areas</a><a href='/about'>About</a><a href='/blog'>Blog</a><a href='/contact'>Contact</a></nav>
     <div class="nav__cta">
       <a class="nav__phone" href="tel:3312305878">331-230-5878</a>
@@ -153,9 +155,9 @@
 <!-- HERO. The photo is AI-generated mood, not one of Danny's jobs, so nothing here captions it as his work.
      Video: drop a file at /assets/video/hero.mp4 and it plays over the photo on good connections. -->
 <section class="hero" aria-labelledby="hero-h1" data-xray-host>
-  <div class="hero__media xray" data-radius="170">
-    <img src="/assets/img/hero.webp" srcset="/assets/img/hero-sm.webp 900w, /assets/img/hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1072" fetchpriority="high">
-    <div class="xray__plan xray__plan--auto" aria-hidden="true"><img src="/assets/img/hero.webp" alt=""></div>
+  <div class="hero__media xray" data-radius="230">
+    <img src="/assets/img/shop-before.webp" srcset="/assets/img/shop-before-sm.webp 900w, /assets/img/shop-before.webp 1920w" sizes="100vw" alt="" width="1920" height="1072" fetchpriority="high">
+    <div class="xray__plan" aria-hidden="true"><img src="/assets/img/shop-after.webp" alt=""></div>
     <span class="xray__ring" aria-hidden="true"></span>
   </div>
   <div class="hero__inner">
@@ -167,7 +169,7 @@
       <a class="btn btn--secondary btn--lg" href="tel:3312305878"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>331-230-5878</a>
     </div>
   </div>
-  <div class="hero__meta" aria-hidden="true"><span>IL LICENSE <b>#26-00034250</b></span><span>MOVE YOUR CURSOR OVER THE PHOTO</span></div>
+  <div class="hero__meta" aria-hidden="true"><span>IL LICENSE <b>#26-00034250</b></span><span>BEFORE: A DEALERSHIP SHOP, CLEARED OUT</span><span>MOVE YOUR CURSOR TO SEE IT AFTER</span></div>
 </section>
 
 <!-- PROOF. Every number here is on file: rating and count read off his Google profile 2026-09-25,
@@ -269,17 +271,89 @@
   </div>
 </section>
 
-<!-- X-RAY SHOWCASE -->
-<section class="showcase section" aria-labelledby="xray-h2" style="padding-bottom:0">
-  <div class="showcase__copy">
-    <h2 class="section-title reveal" id="xray-h2">Every job starts as a plan.</h2>
-    <p class="section-sub reveal" style="margin-bottom:0">The finished work is the part you see. The part we care about is behind the wall. Run your cursor over the garage, or tap it on a phone.</p>
-  </div>
-  <div class="xray" data-radius="190" style="margin-top:48px">
-    <img src="/assets/img/ev.webp" srcset="/assets/img/ev-sm.webp 900w, /assets/img/ev.webp 1920w" sizes="100vw" alt="A garage at night with an electric car plugged into a wall charger" loading="lazy">
-    <div class="xray__plan xray__plan--auto" aria-hidden="true"><img src="/assets/img/ev.webp" alt="" loading="lazy"></div>
-    <span class="xray__ring" aria-hidden="true"></span>
-    <span class="xray__hint" aria-hidden="true">Illustration</span>
+<!-- THE PLAN: a top-view residential electrical plan that draws itself on scroll (site.js adds .visible).
+     An example drawing, not one of Danny's real jobs; the caption says so. -->
+<section class="section section--alt plan-sec" aria-labelledby="plan-h2">
+  <div class="container">
+    <h2 class="section-title reveal" id="plan-h2">Every job starts as a plan.</h2>
+    <p class="section-sub reveal">Before a wire gets pulled, it gets drawn: where every outlet, light, switch and circuit goes, and how it all runs back to the panel.</p>
+    <figure class="bp reveal" data-bp>
+      <svg viewBox="0 0 1120 720" role="img" aria-labelledby="bp-t">
+        <title id="bp-t">Example electrical floor plan of a one-story home: garage with the panel and an EV charger, kitchen, living room, two bedrooms, bath and laundry, with outlets, lights, switches, smoke alarms and circuit runs back to the panel.</title>
+        <g class="bp-dim">
+          <path d="M60 36V50M1060 36V50M60 43H1060"/><text x="560" y="30">66'-0"</text>
+          <path d="M22 80H36M22 640H36M29 80V640"/><text x="16" y="360" transform="rotate(-90 16 360)">36'-0"</text>
+        </g>
+        <g class="bp-walls">
+          <rect x="60" y="80" width="1000" height="560"/>
+          <path d="M360 80V640M640 80V340M360 340H640M470 340V640M620 400H1060M470 400H620M620 400V640M840 400V640"/>
+        </g>
+        <g class="bp-doors">
+          <path d="M120 640V600M120 600A40 40 0 0 1 160 640"/>
+          <path d="M360 230H320M320 230A40 40 0 0 0 360 270"/>
+          <path d="M700 400V440M700 440A40 40 0 0 0 740 400"/>
+          <path d="M900 400V440M900 440A40 40 0 0 0 940 400"/>
+          <path d="M520 400V436M520 436A36 36 0 0 0 556 400"/>
+          <path d="M200 640H330" class="bp-garage"/>
+        </g>
+        <g class="bp-labels">
+          <text x="210" y="380">GARAGE</text><text x="500" y="200">KITCHEN</text><text x="850" y="230">LIVING</text>
+          <text x="950" y="540">BED 1</text><text x="730" y="540">BED 2</text><text x="545" y="540">BATH</text><text x="415" y="500" transform="rotate(-90 415 500)">LAUNDRY</text>
+        </g>
+        <g class="bp-elec">
+          <rect x="66" y="110" width="22" height="64" class="bp-panel"/>
+          <rect x="66" y="300" width="18" height="34"/>
+          <g class="bp-light"><circle cx="210" cy="200" r="13"/><path d="M201 191L219 209M219 191L201 209"/></g>
+          <g class="bp-light"><circle cx="210" cy="500" r="13"/><path d="M201 491L219 509M219 491L201 509"/></g>
+          <g class="bp-light"><circle cx="500" cy="150" r="13"/><path d="M491 141L509 159M509 141L491 159"/></g>
+          <g class="bp-light"><circle cx="580" cy="260" r="13"/><path d="M571 251L589 269M589 251L571 269"/></g>
+          <g class="bp-light"><circle cx="850" cy="170" r="16"/><path d="M838 158L862 182M862 158L838 182"/></g>
+          <g class="bp-light"><circle cx="950" cy="490" r="13"/><path d="M941 481L959 499M959 481L941 499"/></g>
+          <g class="bp-light"><circle cx="730" cy="490" r="13"/><path d="M721 481L739 499M739 481L721 499"/></g>
+          <g class="bp-light"><circle cx="545" cy="480" r="11"/><path d="M537 472L553 488M553 472L537 488"/></g>
+          <g class="bp-light"><circle cx="415" cy="400" r="11"/><path d="M407 392L423 408M423 392L407 408"/></g>
+          <g class="bp-light"><circle cx="760" cy="370" r="10"/><path d="M753 363L767 377M767 363L753 377"/></g>
+          <g class="bp-rec">
+            <circle cx="360" cy="140" r="7"/><circle cx="360" cy="520" r="7"/><circle cx="60" cy="420" r="7"/>
+            <circle cx="400" cy="80" r="7"/><circle cx="470" cy="80" r="7"/><circle cx="560" cy="80" r="7"/><circle cx="640" cy="180" r="7"/>
+            <circle cx="740" cy="80" r="7"/><circle cx="1060" cy="180" r="7"/><circle cx="1060" cy="330" r="7"/><circle cx="900" cy="400" r="7"/>
+            <circle cx="1060" cy="470" r="7"/><circle cx="1060" cy="600" r="7"/><circle cx="950" cy="640" r="7"/>
+            <circle cx="620" cy="520" r="7"/><circle cx="730" cy="640" r="7"/><circle cx="840" cy="560" r="7"/>
+            <circle cx="470" cy="470" r="7"/><circle cx="360" cy="420" r="7"/>
+          </g>
+          <g class="bp-smoke"><circle cx="680" cy="370" r="9"/><circle cx="990" cy="440" r="9"/><circle cx="780" cy="440" r="9"/></g>
+        </g>
+        <g class="bp-tags">
+          <text x="94" y="148">PNL</text><text x="92" y="322">EV</text>
+          <text x="410" y="104">GFCI</text><text x="537" y="604">GFCI</text><text x="372" y="462">GFCI</text>
+          <text x="660" y="352">SD</text><text x="1000" y="468">SD</text><text x="790" y="468">SD</text>
+          <text x="372" y="262">S</text><text x="748" y="420">S</text><text x="948" y="420">S</text><text x="566" y="420">S</text><text x="648" y="112">S</text>
+          <text x="826" y="140">CF</text>
+        </g>
+        <g class="bp-runs">
+          <path d="M88 140C160 140 240 120 360 140"/>
+          <path d="M88 130C200 60 380 60 500 137"/>
+          <path d="M88 150C300 260 600 120 837 170"/>
+          <path d="M88 160C300 420 700 560 937 490"/>
+          <path d="M88 165C260 430 600 520 717 490"/>
+          <path d="M88 170C220 380 420 460 534 480"/>
+          <path d="M84 317C140 317 160 210 197 200"/>
+        </g>
+        <g class="bp-arrows"><path d="M100 132L88 140L100 148"/></g>
+        <g class="bp-title">
+          <rect x="700" y="658" width="360" height="50"/><path d="M990 658V708"/>
+          <text x="712" y="680">RESIDENTIAL ELECTRICAL PLAN</text><text x="712" y="699">EXAMPLE ONLY, NOT TO SCALE</text><text x="1012" y="689">E-1</text>
+        </g>
+      </svg>
+      <figcaption>An example plan for illustration, not a customer&rsquo;s house. Every job gets one like it, sized to the work.</figcaption>
+    </figure>
+    <ul class="bp-legend reveal" aria-label="Plan legend">
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>Outlet</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6L18 18M18 6L6 18"/></svg>Light</li>
+      <li><b>S</b>Switch</li>
+      <li><b>SD</b>Smoke alarm</li>
+      <li><svg viewBox="0 0 24 24"><path d="M2 12C8 4 16 20 22 12" class="dash"/></svg>Circuit back to the panel</li>
+    </ul>
   </div>
 </section>
 
@@ -370,7 +444,7 @@
 <footer class="footer" role="contentinfo">
   <div class="footer__inner">
     <div>
-      <div class="footer__logo"><img src="/assets/brand/mark.svg" alt="" width="36" height="36"><span class="brand-name">D<span>&amp;</span>K Electric</span></div>
+      <div class="footer__logo"><img src="/assets/brand/mark.png" alt="" width="40" height="40"><span class="brand-name">D<span>&amp;</span>K Electric</span></div>
       <p class="footer__tagline">Licensed, insured electrician serving Kane and DuPage County, Illinois. Based in Batavia. Serving the whole Fox Valley.</p>
       <div class="footer__contact">
         <a href="tel:3312305878">331-230-5878</a>

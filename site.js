@@ -108,6 +108,14 @@
     });
   }
 
+  // --- The plan drawing: every shape gets pathLength=1 so the CSS can draw it in with one dash value ---
+  document.querySelectorAll('[data-bp] svg').forEach(function (svg) {
+    svg.querySelectorAll('path, rect, circle, line').forEach(function (el) {
+      if (el.closest('.bp-doors') && el.classList.contains('bp-garage')) return;
+      el.setAttribute('pathLength', '1'); el.setAttribute('data-draw', '');
+    });
+  });
+
   // --- Footer year ---
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
