@@ -133,6 +133,70 @@
     update();
   }
 
+  // --- Area map: drag to pan, buttons or (after a click) the wheel to zoom, bolts open a card ---
+  document.querySelectorAll('[data-am]').forEach(function (box) {
+    var svg = box.querySelector('svg'), vb0 = svg.viewBox.baseVal, W = vb0.width, H = vb0.height;
+    var v = { x: 0, y: 0, w: W, h: H }, card = box.querySelector('.am-card');
+    var ar = function () { var r = svg.getBoundingClientRect(); return r.width / Math.max(1, r.height); };
+    var set = function () { // the view always has the box's shape, so the map fills it at any size
+      var a = ar(), maxW = Math.max(W, H * a);
+      v.w = Math.min(maxW, Math.max(W / 10, v.w)); v.h = v.w / a;
+      v.x = v.w >= W ? (W - v.w) / 2 : Math.min(W - v.w, Math.max(0, v.x));
+      v.y = v.h >= H ? (H - v.h) / 2 : Math.min(H - v.h, Math.max(0, v.y));
+      svg.setAttribute('viewBox', v.x + ' ' + v.y + ' ' + v.w + ' ' + v.h);
+      box.style.setProperty('--z', (Math.max(W, H * a) / v.w).toFixed(2));
+    };
+    var zoomAt = function (f, cx, cy) { // cx, cy in 0..1 of the box
+      var nw = v.w / f, nh = nw / ar();
+      v.x += (v.w - nw) * cx; v.y += (v.h - nh) * cy; v.w = nw; v.h = nh; set();
+    };
+    var focus = box.dataset.focus && svg.querySelector('[data-town="' + box.dataset.focus + '"]');
+    var home = function () {
+      // Whole-area view starts on the Fox Valley and DuPage towns; town pages start on that town.
+      var c = focus ? focus.transform.baseVal.consolidate().matrix : { e: W * 0.6, f: H * 0.6 };
+      v.w = focus ? W / 3.2 : W * 0.62; v.h = v.w / ar(); v.x = c.e - v.w / 2; v.y = c.f - v.h / 2;
+      set();
+    };
+    home();
+    addEventListener('resize', set);
+    var drag = null;
+    svg.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.am-pin')) return;
+      box.classList.add('is-active'); drag = { x: e.clientX, y: e.clientY, vx: v.x, vy: v.y }; svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var r = svg.getBoundingClientRect();
+      v.x = drag.vx - (e.clientX - drag.x) * v.w / r.width; v.y = drag.vy - (e.clientY - drag.y) * v.h / r.height; set();
+    });
+    svg.addEventListener('pointerup', function () { drag = null; });
+    svg.addEventListener('wheel', function (e) { // only once the visitor has clicked into the map: page scrolling stays normal
+      if (!box.classList.contains('is-active')) return;
+      e.preventDefault();
+      var r = svg.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    }, { passive: false });
+    document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.classList.remove('is-active'); });
+    box.querySelectorAll('[data-zoom]').forEach(function (b) {
+      b.addEventListener('click', function () { var z = +b.dataset.zoom; if (z === 0) home(); else zoomAt(z > 0 ? 1.5 : 1 / 1.5, .5, .5); });
+    });
+    var show = function (pin) {
+      card.querySelector('.am-card__name').textContent = pin.dataset.name;
+      card.querySelector('.am-card__county').textContent = pin.dataset.county;
+      card.querySelector('.am-card__blurb').textContent = pin.dataset.blurb;
+      var a = card.querySelector('.am-card__link'), here = focus === pin;
+      a.textContent = (here ? 'Book a visit in ' + pin.dataset.name : pin.dataset.link) + ' \u2192'; a.href = here ? '/book' : pin.getAttribute('href');
+      card.hidden = false;
+      svg.querySelectorAll('.am-pin').forEach(function (p) { p.classList.toggle('is-on', p === pin); });
+    };
+    svg.querySelectorAll('.am-pin').forEach(function (pin) {
+      pin.addEventListener('pointerenter', function () { show(pin); });
+      pin.addEventListener('focus', function () { show(pin); });
+      pin.addEventListener('click', function (e) { if (!finePointer && pin.getAttribute('aria-current') !== 'true') { e.preventDefault(); show(pin); pin.setAttribute('aria-current', 'true'); } });
+    });
+    if (focus) show(focus);
+  });
+
   // --- Footer year ---
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

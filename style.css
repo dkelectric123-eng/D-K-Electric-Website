@@ -645,3 +645,89 @@ html.js .bp.visible .bp-wire path { animation-name: draw-dashed; }
   a, button, label, select, summary, [role="button"], .slot, .tile, .xray { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M15%202%205%2016h7l-3%2010%2012-15h-7l3-9z%22%20fill%3D%22%23FFC21A%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20paint-order%3D%22stroke%22/%3E%3Cpath%20d%3D%22M15%202%205%2016h7l-3%2010%2012-15h-7l3-9z%22%20fill%3D%22%23FFC21A%22%20stroke%3D%22%230A0F17%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 13 3, pointer; }
   input, textarea { cursor: text; }
 }
+
+/* /services cards put the class on the img itself */
+img.svc-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+
+/* ============================================================
+   AREA MAP (tools/area_map.py). Blueprint style, lightning-bolt pins.
+   ============================================================ */
+.am { position: relative; --z: 1; border: 1px solid var(--line-strong); background: #163f8f; overflow: hidden; touch-action: none; }
+.am-svg { display: block; width: 100%; height: min(72vh, 760px); cursor: grab; }
+.am-svg { background: #163f8f; }
+.am-svg:active { cursor: grabbing; }
+.am-svg text { font-family: var(--mono); fill: #EAF2FF; stroke: none; }
+.am-river { fill: none; stroke: #7FB6FF; stroke-width: calc(9px / var(--z)); stroke-linecap: round; opacity: .9; }
+.am-river-label { font-size: calc(13px / var(--z)); letter-spacing: .3em; fill: #BFD9FF !important; }
+.am-road { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: calc(2.2px / var(--z)); stroke-dasharray: calc(10px / var(--z)) calc(6px / var(--z)); }
+.am-road-label { font-size: calc(11px / var(--z)); letter-spacing: .12em; fill: rgb(255 255 255 / .75) !important; }
+.am-county { fill: none; stroke: rgb(255 194 26 / .6); stroke-width: calc(2px / var(--z)); stroke-dasharray: calc(3px / var(--z)) calc(7px / var(--z)); }
+.am-region { font-size: calc(14px / var(--z)); letter-spacing: .3em; fill: rgb(255 255 255 / .55) !important; }
+.am-label { font-size: calc(12px / var(--z)); letter-spacing: .12em; paint-order: stroke; stroke: #163f8f !important; stroke-width: calc(4px / var(--z)) !important; }
+.am-label--main { font-size: calc(15px / var(--z)); font-weight: 600; fill: #FFFFFF !important; }
+.am-pin { cursor: pointer; }
+.am-pin .am-hit { fill: transparent; }
+.am-bolt { fill: #F4F8FF; stroke: #0A0F17; stroke-width: 1.6; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.am-pin--main .am-bolt { fill: var(--wire); }
+.am-pin:hover .am-bolt, .am-pin.is-on .am-bolt, .am-pin:focus-visible .am-bolt { fill: var(--wire); filter: drop-shadow(0 0 6px rgb(255 194 26 / .8)); }
+.am-pin:focus-visible { outline: none; }
+/* Pins and labels stay the same size on screen as you zoom */
+.am-pin .am-hit { transform: scale(calc(1 / var(--z))); }
+.am-pin .am-bolt { transform: scale(calc(1.05 / var(--z))); }
+.am-pin--main .am-bolt { transform: scale(calc(1.5 / var(--z))); }
+.am-pin:hover .am-bolt, .am-pin.is-on .am-bolt { transform: scale(calc(1.8 / var(--z))); }
+.am-card { position: absolute; left: 16px; top: 16px; max-width: 300px; padding: 16px 18px; background: rgb(10 15 23 / .92); border: 1px solid var(--line-strong); display: grid; gap: 4px; }
+.am-card[hidden] { display: none; }
+.am-card__name { font: 800 22px/1.1 var(--font-h); color: var(--brand-text); }
+.am-card__county { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--wire); }
+.am-card__blurb { font-size: 15px; margin: 6px 0; }
+.am-card__link { font: 500 13px var(--mono); }
+.am-ctrl { position: absolute; right: 14px; top: 14px; display: grid; gap: 6px; }
+.am-ctrl button { width: 42px; height: 42px; font: 600 20px/1 var(--mono); color: var(--brand-text); background: rgb(10 15 23 / .85); border: 1px solid var(--line-strong); cursor: pointer; }
+.am-ctrl button:hover { border-color: var(--wire); color: var(--wire); }
+.am-hint { position: absolute; left: 16px; bottom: 12px; font: 500 11.5px var(--mono); letter-spacing: .06em; color: rgb(255 255 255 / .8); background: rgb(10 15 23 / .6); padding: 6px 9px; }
+.am.is-active { outline: 2px solid var(--wire); outline-offset: -2px; }
+@media (max-width: 760px) { .am-svg { height: 62vh; } .am-card { left: 10px; right: 10px; top: auto; bottom: 46px; max-width: none; } .am-hint { font-size: 10.5px; } }
+
+/* ============================================================
+   SERVICE PAGE EXTRAS (tools/service_extras.py): wiring diagram, signs, timeline
+   ============================================================ */
+.dia { margin: 0; padding: clamp(14px, 3vw, 30px); border: 1px solid rgb(255 255 255 / .25);
+  background-color: #1C59CC;
+  background-image: linear-gradient(rgb(255 255 255 / .18) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .18) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .07) 1px, transparent 1px);
+  background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px; }
+.dia svg { display: block; width: 100%; height: auto; }
+.dia svg * { fill: none; stroke: #F4F8FF; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dia svg rect { fill: rgb(28 89 204 / .9); }
+.dia svg text { fill: #F4F8FF; stroke: none; font: 600 13px var(--mono); letter-spacing: .08em; }
+.dia .d-sub { font-size: 10.5px; font-weight: 500; opacity: .9; }
+.dia .d-note { font-size: 11px; font-weight: 500; }
+.dia .d-hot, .dia text.d-hot { fill: var(--wire); }
+.dia .d-cap { font: 400 14px var(--font-b); letter-spacing: 0; fill: #DCE8FF; }
+.dia .d-sw { font-size: 20px; }
+.dia .w { stroke-width: 2.2; }
+.dia .w.hot { stroke: var(--wire); }
+.dia .w.cut { stroke-dasharray: 2 8; opacity: .5; }
+.dia .w.leg { stroke-dasharray: 6 5; stroke-width: 1.4; }
+.dia .w.cord { stroke-width: 3; }
+.dia .o circle { fill: #1C59CC; }
+.dia .o.dead { opacity: .4; }
+.dia .fault * { stroke: var(--wire); stroke-width: 2.6; }
+.dia .car { stroke-width: 1.4; opacity: .8; }
+.dia .wall { fill: none !important; stroke-width: 7; }
+.dia .can rect, .dia .can circle, .dia .fan circle, .dia .fan rect { fill: #1C59CC; }
+.dia figcaption, .dia + figcaption { margin-top: 12px; font: 500 12px var(--mono); letter-spacing: .05em; color: #DCE8FF; }
+.svc-more { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.signs { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.signs li { padding: 16px 0 16px 34px; border-bottom: 1px solid var(--line); position: relative; font-size: 17px; color: var(--brand-text); }
+.signs li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 16px; height: 16px;
+  background: var(--wire); clip-path: polygon(55% 0, 10% 58%, 45% 58%, 35% 100%, 90% 38%, 55% 38%); }
+.timeline { list-style: none; counter-reset: t; display: grid; gap: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 1px; background: var(--line-strong); }
+.timeline li { counter-increment: t; position: relative; padding: 0 0 26px 58px; display: grid; gap: 4px; }
+.timeline li::before { content: counter(t); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center;
+  font: 600 14px var(--mono); color: var(--ink); background: var(--wire); }
+.timeline b { font: 750 21px/1.2 var(--font-h); color: var(--brand-text); padding-top: 6px; }
+.timeline span { font-size: 16px; }
+@media (max-width: 860px) { .svc-more { grid-template-columns: 1fr; } .dia svg text { font-size: 15px; } }
