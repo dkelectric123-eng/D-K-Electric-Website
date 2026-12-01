@@ -732,3 +732,19 @@ img.svc-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; displ
 .bp-door { font-size: 10px !important; letter-spacing: .14em !important; fill: var(--wire) !important; }
 .footer__credit a { color: var(--brand-body); }
 .footer__credit a:hover { color: var(--wire); }
+
+/* Phones: the plan sits centered between the top bar and the bottom Call/Book bar, edge to edge, with bolder lines */
+@media (max-width: 760px) {
+  .bp-sticky { top: var(--nav-h); height: calc(100dvh - var(--nav-h) - 76px); display: flex; flex-direction: column; justify-content: center; padding: 0 10px; }
+  .bp-stage { max-height: none; }
+  .bp svg * { stroke-width: 1.6; }
+  .bp-walls rect { stroke-width: 1.8; }
+  .bp-wire path { stroke-width: 1.5; }
+  .bp text { font-size: 15px; }
+  .bp-room { font-size: 15px !important; }
+  .bp-sw { font-size: 19px !important; }
+  .bp figcaption { flex-direction: column; gap: 4px; font-size: 11px; }
+}
+.bp-zoom { position: absolute; inset: 0; }
+/* Phones: zoom past the empty margins so the house and its labels read bigger. Drawing, photo and scan line move together. */
+@media (max-width: 760px) { .bp-zoom { transform: scale(1.16); } }
