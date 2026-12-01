@@ -763,3 +763,13 @@ html.js .about-photo.visible img { clip-path: circle(50% at 50% 50%); transform:
 .page-hero + .section, .trust-bar + .section { padding-top: clamp(48px, 6vw, 80px); }
 .about-grid { align-items: start; }
 @media (min-width: 861px) { .about-photo { position: sticky; top: calc(var(--nav-h) + 32px); } }
+
+/* Reviews: all 16 as a wall under the score */
+.reviews { grid-template-columns: 1fr; }
+.reviews__score { position: static; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px clamp(20px, 3vw, 40px); }
+.reviews__score .section-title { flex-basis: 100%; }
+.reviews__score .reviews__stars, .reviews__score .reviews__src { margin: 0 0 6px; }
+.reviews__list { display: block; columns: 3 300px; column-gap: 14px; }
+.reviews__list .quote { break-inside: avoid; margin-bottom: 14px; }
+.reviews__list .quote p { font-size: 16px; }
+.reviews__list .quote p + p { margin-top: 12px; }
