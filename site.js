@@ -108,13 +108,30 @@
     });
   }
 
-  // --- The plan drawing: every shape gets pathLength=1 so the CSS can draw it in with one dash value ---
+  // --- The plan: every stroke gets pathLength=1 so CSS can draw it in with one dash value ---
   document.querySelectorAll('[data-bp] svg').forEach(function (svg) {
-    svg.querySelectorAll('path, rect, circle, line').forEach(function (el) {
-      if (el.closest('.bp-doors') && el.classList.contains('bp-garage')) return;
-      el.setAttribute('pathLength', '1'); el.setAttribute('data-draw', '');
-    });
+    svg.querySelectorAll('.bp-dim path, .bp-walls rect, .bp-win path, .bp-doors path, .bp-fix path, .bp-elec rect, .bp-elec circle, .bp-elec path, .bp-wire path, .bp-title rect, .bp-title path')
+      .forEach(function (el) { el.setAttribute('pathLength', '1'); el.setAttribute('data-draw', ''); });
   });
+  // ...then, as the section scrolls past, wipe from the plan to the furnished house (--p goes 0 to 1).
+  var bpWrap = document.querySelector('[data-bp-scroll]'), bp = bpWrap && bpWrap.querySelector('[data-bp]');
+  if (bpWrap && bp) {
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) { bp.classList.add('visible'); o.disconnect(); }
+    }, { threshold: 0.25 }).observe(bp);
+    else bp.classList.add('visible');
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var r = bpWrap.getBoundingClientRect(), room = r.height - innerHeight;
+      var raw = room > 0 ? -r.top / room : 0;          // 0 when the section reaches the top, 1 when it leaves
+      var p = Math.min(1, Math.max(0, (raw - 0.3) / 0.55)); // hold on the plan first, then wipe
+      bp.style.setProperty('--p', p.toFixed(3));
+    };
+    // Scroll-linked on purpose: the wipe follows the reader's own scrolling. Batched to one update per frame.
+    addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
 
   // --- Footer year ---
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
