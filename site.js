@@ -39,11 +39,13 @@
   // --- X-ray lens: the cursor shows the blueprint behind the photo ---
   // Photos with no drawn blueprint get one traced live: an edge-detect filter turns them into line work.
   if (document.querySelector('.xray__plan--auto')) {
+    // Blur first so texture (concrete, drywall) drops out, trace edges, then keep only strong lines.
     var svg = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bp-edge" color-interpolation-filters="sRGB">' +
+      '<feGaussianBlur stdDeviation="1.6"/>' +
       '<feColorMatrix type="saturate" values="0"/>' +
       '<feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/>' +
-      '<feComponentTransfer><feFuncR type="linear" slope="9"/><feFuncG type="linear" slope="9"/><feFuncB type="linear" slope="9"/></feComponentTransfer>' +
-      '<feColorMatrix type="matrix" values="0 0 0 0 .86  0 0 0 0 .94  0 0 0 0 1  .4 .4 .4 0 0"/></filter></svg>';
+      '<feColorMatrix type="matrix" values="0 0 0 0 .86  0 0 0 0 .94  0 0 0 0 1  26 26 26 0 0"/>' +
+      '<feComponentTransfer><feFuncA type="discrete" tableValues="0 .5 1 1 1"/></feComponentTransfer></filter></svg>';
     document.body.insertAdjacentHTML('beforeend', svg);
   }
   document.querySelectorAll('.xray').forEach(function (box) {
