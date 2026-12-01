@@ -116,17 +116,17 @@
   // ...then, as the section scrolls past, wipe from the plan to the furnished house (--p goes 0 to 1).
   var bpWrap = document.querySelector('[data-bp-scroll]'), bp = bpWrap && bpWrap.querySelector('[data-bp]');
   if (bpWrap && bp) {
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) {
-      if (e[0].isIntersecting) { bp.classList.add('visible'); o.disconnect(); }
-    }, { threshold: 0.25 }).observe(bp);
-    else bp.classList.add('visible');
     var queued = false;
     var update = function () {
       queued = false;
       var r = bpWrap.getBoundingClientRect(), room = r.height - innerHeight;
-      var raw = room > 0 ? -r.top / room : 0;          // 0 when the section reaches the top, 1 when it leaves
-      var p = Math.min(1, Math.max(0, (raw - 0.3) / 0.55)); // hold on the plan first, then wipe
+      var raw = room > 0 ? -r.top / room : 0;            // 0 when the section reaches the top, 1 when it leaves
+      var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+      var d = reduce ? 1 : clamp((raw + 0.08) / 0.5);    // first half: the plan draws itself
+      var p = clamp((raw - 0.58) / 0.36);                 // second half: wipe to the furnished house
+      bp.style.setProperty('--d', d.toFixed(3));
       bp.style.setProperty('--p', p.toFixed(3));
+      bp.classList.toggle('is-drawn', d >= 0.999);
     };
     // Scroll-linked on purpose: the wipe follows the reader's own scrolling. Batched to one update per frame.
     addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
