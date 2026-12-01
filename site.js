@@ -153,8 +153,8 @@
     var focus = box.dataset.focus && svg.querySelector('[data-town="' + box.dataset.focus + '"]');
     var home = function () {
       // Whole-area view starts on the Fox Valley and DuPage towns; town pages start on that town.
-      var c = focus ? focus.transform.baseVal.consolidate().matrix : { e: W * 0.6, f: H * 0.6 };
-      v.w = focus ? W / 3.2 : W * 0.62; v.h = v.w / ar(); v.x = c.e - v.w / 2; v.y = c.f - v.h / 2;
+      var c = focus ? focus.transform.baseVal.consolidate().matrix : { e: W * 0.5, f: H * 0.5 };
+      v.w = focus ? W / 4 : W; v.h = v.w / ar(); v.x = c.e - v.w / 2; v.y = c.f - v.h / 2;
       set();
     };
     home();
@@ -185,7 +185,8 @@
       card.querySelector('.am-card__county').textContent = pin.dataset.county;
       card.querySelector('.am-card__blurb').textContent = pin.dataset.blurb;
       var a = card.querySelector('.am-card__link'), here = focus === pin;
-      a.textContent = (here ? 'Book a visit in ' + pin.dataset.name : pin.dataset.link) + ' \u2192'; a.href = here ? '/book' : pin.getAttribute('href');
+      a.textContent = (here ? (box.dataset.book || 'Book a visit in') + ' ' + pin.dataset.name : pin.dataset.link) + ' \u2192';
+      a.href = here ? (box.dataset.bookHref || '/book') : pin.getAttribute('href');
       card.hidden = false;
       svg.querySelectorAll('.am-pin').forEach(function (p) { p.classList.toggle('is-on', p === pin); });
     };

@@ -110,6 +110,7 @@
 }
   </script>
   <script>document.documentElement.classList.add('js')</script>
+  <script data-autoes>(function(){try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(!/^es\b/i.test(l)||/[?&]lang=en/.test(location.search))return;var r=document.referrer;if(r&&new URL(r).host===location.host)return;var a=document.querySelector('link[rel=alternate][hreflang=es]');if(a)location.replace(new URL(a.href).pathname+location.search+location.hash)}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -271,9 +272,9 @@
               Or just call us directly: <a href="tel:3312305878">331-230-5878</a>
             </p>
           </form>
-          <div id="thank-you" style="display:none;background:#F0FDF4;border:1px solid #86EFAC;border-radius:4px;padding:24px;text-align:center;margin-top:24px;">
-            <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.3rem;color:#166534;margin-bottom:8px;">MESSAGE SENT!</h3>
-            <p style="color:#166534;font-size:0.95rem;">Thanks for reaching out. Dany will call or email you back fast.</p>
+          <div id="thank-you" class="book__done" role="status" tabindex="-1" style="display:none;margin-top:24px;">
+            <h3 class="book__done-title">MESSAGE SENT!</h3>
+            <p>Thanks for reaching out. Dany will call or email you back fast.</p>
           </div>
         </div>
       </div>
@@ -359,8 +360,16 @@
 <script>
 const form = document.querySelector('form[name="contact"]');
 if (form) {
+  // Messages show inside the form, never as a browser pop-up.
+  const note = document.createElement('p');
+  note.className = 'book__msg book__msg--err'; note.setAttribute('role', 'alert'); note.hidden = true;
+  form.querySelector('button[type="submit"]').insertAdjacentElement('afterend', note);
+  const say = (h) => { note.innerHTML = h; note.hidden = false; };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    note.hidden = true;
+    const nm = form.querySelector('[name="name"]'), ph = form.querySelector('[name="phone"]');
+    if (!nm.value.trim() || ph.value.replace(/\D/g, '').length < 10) { say('Please add your name and a phone number so we can call you back.'); (nm.value.trim() ? ph : nm).focus(); return; }
     // Where the lead came from. Read at submit time from the URL and the referrer —
       // nothing is stored in the browser, so the "no cookies, no localStorage" line
       // in the privacy policy stays true.
@@ -382,9 +391,9 @@ body: new URLSearchParams(data).toString()
 });
 if (!res.ok) throw new Error('Form POST returned ' + res.status);
 form.style.display = 'none';
-      document.getElementById('thank-you').style.display = 'block';
+      const ty = document.getElementById('thank-you'); ty.style.display = 'block'; ty.focus();
     } catch (err) {
-      alert('Something went wrong. Please call us directly at 331-230-5878');
+      say('Something went wrong sending that. Please call us at <a href="tel:3312305878">331-230-5878</a> and we will take care of it.');
     }
   });
 }

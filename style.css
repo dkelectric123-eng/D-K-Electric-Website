@@ -731,3 +731,4 @@ img.svc-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; displ
 .timeline b { font: 750 21px/1.2 var(--font-h); color: var(--brand-text); padding-top: 6px; }
 .timeline span { font-size: 16px; }
 @media (max-width: 860px) { .svc-more { grid-template-columns: 1fr; } .dia svg text { font-size: 15px; } }
+.bp-door { font-size: 10px !important; letter-spacing: .14em !important; fill: var(--wire) !important; }
