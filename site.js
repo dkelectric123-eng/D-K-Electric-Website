@@ -48,28 +48,49 @@
       '<feComponentTransfer><feFuncA type="discrete" tableValues="0 .5 1 1 1"/></feComponentTransfer></filter></svg>';
     document.body.insertAdjacentHTML('beforeend', svg);
   }
+  // The lens rests on a "home" spot (data-home = fraction of the photo, e.g. the panel lineup), opens on
+  // its own after load, glides to the cursor when the mouse moves, and glides back when the mouse rests
+  // or leaves. Phones: it rests on home, and a tap shows the whole "after".
   document.querySelectorAll('.xray').forEach(function (box) {
-    if (reduce) return;
-    if (!finePointer) { // phones and tablets: tap to flip between photo and plan
-      box.addEventListener('click', function () { box.classList.toggle('is-full'); });
-      return;
-    }
-    var target = 0, r = 0, x = -999, y = -999, raf = 0;
+    var img = box.querySelector(':scope > img');
     var R = parseInt(box.dataset.radius || '150', 10);
-    var tick = function () {
-      r += (target - r) * 0.18;
+    var home = (box.dataset.home || '0.5,0.5').split(',').map(Number);
+    var x = 0, y = 0, tx = 0, ty = 0, r = 0, tr = 0, raf = 0, idle = 0, full = false;
+    var homeXY = function () { // where data-home lands on screen, allowing for object-fit: cover and any transform
+      var b = box.getBoundingClientRect(), ir = img.getBoundingClientRect();
+      var nw = img.naturalWidth || 16, nh = img.naturalHeight || 9, s = Math.max(ir.width / nw, ir.height / nh);
+      return [ir.left - b.left + (ir.width - nw * s) / 2 + home[0] * nw * s, ir.top - b.top + (ir.height - nh * s) / 2 + home[1] * nh * s];
+    };
+    var paint = function () {
       box.style.setProperty('--r', r.toFixed(1) + 'px');
-      box.style.setProperty('--mx', x + 'px');
-      box.style.setProperty('--my', y + 'px');
-      raf = Math.abs(target - r) > 0.5 ? requestAnimationFrame(tick) : 0;
+      box.style.setProperty('--mx', x.toFixed(1) + 'px');
+      box.style.setProperty('--my', y.toFixed(1) + 'px');
+    };
+    var tick = function () {
+      x += (tx - x) * 0.14; y += (ty - y) * 0.14; r += (tr - r) * 0.12;
+      paint();
+      raf = (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > 0.5) ? requestAnimationFrame(tick) : 0;
     };
     var kick = function () { if (!raf) raf = requestAnimationFrame(tick); };
+    var rest = function () { var h = homeXY(); tx = h[0]; ty = h[1]; tr = full ? Math.hypot(box.clientWidth, box.clientHeight) : R; box.classList.add('is-on'); kick(); };
+    var start = function () {
+      var h = homeXY(); x = tx = h[0]; y = ty = h[1];
+      if (reduce) { r = tr = R; box.classList.add('is-on'); paint(); return; }
+      setTimeout(rest, 700);
+    };
+    if (img.complete) start(); else img.addEventListener('load', start, { once: true });
+    addEventListener('resize', function () { if (!raf) { var h = homeXY(); x = tx = h[0]; y = ty = h[1]; paint(); } });
+    if (!finePointer) { // phones and tablets: tap to show the whole picture, tap again to go back to the lens
+      box.addEventListener('click', function () { full = !full; rest(); });
+      return;
+    }
     var host = box.closest('[data-xray-host]') || box; // the hero listens on the whole section, text included
     host.addEventListener('pointermove', function (e) {
-      var b = box.getBoundingClientRect(); x = e.clientX - b.left; y = e.clientY - b.top; kick();
+      var b = box.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; tr = R;
+      if (reduce) { x = tx; y = ty; paint(); } else kick();
+      clearTimeout(idle); idle = setTimeout(rest, 2200);
     });
-    host.addEventListener('pointerenter', function () { target = R; box.classList.add('is-on'); kick(); });
-    host.addEventListener('pointerleave', function () { target = 0; box.classList.remove('is-on'); kick(); });
+    host.addEventListener('pointerleave', function () { clearTimeout(idle); idle = setTimeout(rest, 400); });
   });
 
   // --- The journey: the picture changes as each step reaches the middle of the screen ---

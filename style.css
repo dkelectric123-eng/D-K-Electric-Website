@@ -231,7 +231,7 @@ h1, h2, h3, h4 { font-family: var(--font-h); color: var(--brand-text); line-heig
 .xray.is-on .xray__ring { opacity: 1; }
 .xray.is-full { --r: 2000px; --mx: 50%; --my: 50%; }
 .xray__hint { position: absolute; left: 16px; bottom: 14px; font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brand-text); background: rgb(10 15 23 / .6); padding: 7px 10px; border: 1px solid var(--line-strong); pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .xray__ring { display: none; } }
+
 
 /* ============================================================
    HOME: PROOF STRIP (real numbers only)
