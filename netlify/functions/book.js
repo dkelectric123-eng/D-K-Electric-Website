@@ -11,6 +11,14 @@
  *   GHL_API_KEY   a Private Integration token for Danny's sub-account
  *                 (scopes: calendars, calendars/events, contacts, opportunities)   (secret)
  *
+ * And one switch:
+ *
+ *   HELD_BOOKINGS = on   bookings land on hold (status "new") until Danny taps YES
+ *                        in the text GoHighLevel sends him (see approve.js).
+ *                        Off (default): bookings are confirmed at once, as before.
+ *                        Turn on only once his texting (A2P) is approved, or
+ *                        nobody gets told the outcome.
+ *
  * Without it GET returns no times and the page tells people to call. The page
  * also sends every booking through the existing contact form, so Danny gets the
  * same email whether or not GoHighLevel took it.
@@ -103,6 +111,10 @@ export default async (req) => {
       return json({ error: 'missing' }, 400);
     }
     if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'email' }, 400);
+    // Jaimen, 2026-12-04: every booking says what the problem is, in a few sentences,
+    // so Danny can say yes or no from the text alone.
+    if (notes.length < 30) return json({ error: 'details' }, 400);
+    const held = process.env.HELD_BOOKINGS === 'on';
 
     // Only a time GHL itself offered right now. GHL checks again on create.
     const days = await openSlots(calId);
@@ -137,9 +149,9 @@ export default async (req) => {
         startTime: start,
         endTime: new Date(startMs + 60 * 60e3).toISOString(),
         title: `Estimate visit — ${name}${job ? ' — ' + job : ''}`,
-        appointmentStatus: 'confirmed',
+        appointmentStatus: held ? 'new' : 'confirmed',
         address,
-        description: [job && 'Job: ' + job, check && 'Quick check: ' + check, notes, 'Phone: ' + phone, email && 'Email: ' + email]
+        description: [job && 'Job: ' + job, check && 'Quick check: ' + check, 'Problem: ' + notes, 'Phone: ' + phone, email && 'Email: ' + email]
           .filter(Boolean)
           .join('\n'),
       }),
@@ -167,7 +179,7 @@ export default async (req) => {
       console.log('Booked, but pipeline stage not set:', e.message);
     }
 
-    return json({ ok: true, id: appt.id || appt.event?.id || null });
+    return json({ ok: true, held, id: appt.id || appt.event?.id || null });
   } catch (e) {
     console.log('Booking error:', e.message);
     return json({ error: 'ghl' }, 502);

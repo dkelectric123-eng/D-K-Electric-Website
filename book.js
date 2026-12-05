@@ -14,6 +14,9 @@
     sending: 'Reservando…',
     taken: 'Alguien acaba de tomar esa hora. Elija otra.',
     bad: 'Revise su nombre, un teléfono de 10 dígitos y la dirección.',
+    details: 'Cuéntenos el problema en unas frases (al menos 30 letras).',
+    heldTitle: 'Solicitud enviada. Apartamos esta hora:',
+    heldWait: 'Danny revisa su solicitud y le manda un texto para confirmar. ¿Necesita cambiarla? Llame al 331-230-5878.',
     booked: 'Listo. Su visita está reservada:',
     bookedNote: 'No enviamos confirmación por mensaje de texto. Guarde esta hora. ¿Necesita cambiarla? Llame al 331-230-5878.',
     held: 'Recibimos su solicitud, pero no pudimos apartar la hora en línea.',
@@ -28,6 +31,9 @@
     sending: 'Booking…',
     taken: 'Someone just took that time. Pick another.',
     bad: 'Check your name, a 10-digit phone number, and the address.',
+    details: 'Tell us about the problem in a few sentences (at least 30 letters).',
+    heldTitle: 'Request sent. We’re holding this time:',
+    heldWait: 'Danny reads your request and texts you to confirm. Need to change it? Call 331-230-5878.',
     booked: 'Done. Your visit is booked:',
     bookedNote: 'We don’t send a text confirmation. Save this time. Need to change it? Call 331-230-5878.',
     held: 'We got your request, but couldn’t lock in the time online.',
@@ -225,6 +231,7 @@
       notes: f.get('notes').trim(), company: f.get('company'), start, check: checkLine(),
     };
     if (!d.name || d.phone.replace(/\D/g, '').length < 10 || !d.address) return say(T.bad, true);
+    if (d.notes.length < 30) { form.querySelector('#bk-notes').focus(); return say(T.details, true); }
 
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
@@ -235,12 +242,18 @@
     btn.disabled = false;
 
     if (r && r.status === 409) { await load(); return say(T.taken, true); }
-    if (r && r.status === 400) return say(T.bad, true);
+    if (r && r.status === 400) {
+      const err = await r.json().catch(() => ({}));
+      return say(err.error === 'details' ? T.details : T.bad, true);
+    }
     if (d.company) return done(T.booked, '', '');               // bot: say nothing useful
 
     if (r && r.ok) {
-      sendLead(d, 'BOOKED ONLINE');
-      return done(T.booked, fullFmt.format(new Date(start)), T.bookedNote);
+      const res = await r.json().catch(() => ({}));
+      sendLead(d, res.held ? 'HELD ONLINE - DANNY TO APPROVE' : 'BOOKED ONLINE');
+      return res.held
+        ? done(T.heldTitle, fullFmt.format(new Date(start)), T.heldWait)
+        : done(T.booked, fullFmt.format(new Date(start)), T.bookedNote);
     }
     // GHL didn't take it. Never lose the lead: it still goes to Danny by email.
     const sent = await sendLead(d, 'NOT BOOKED - CALL TO CONFIRM. Wanted');
