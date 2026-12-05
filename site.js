@@ -222,3 +222,19 @@
   // --- Footer year ---
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* GoHighLevel website tracking (Jaimen, 2026-12-04): page views and contact-form
+   sends go into Danny's GoHighLevel account. Only on the live site and its Netlify
+   draft deploys; local copies don't count. Explained on /privacy and /es/privacidad.
+   If D&K ever leaves Keenversion: delete this block and the two msgsndr /
+   leadconnectorhq entries in _headers. */
+(function () {
+  try {
+    if (!/(^|\.)dkelectricllc\.com$|--cute-dango-9515f3\.netlify\.app$/.test(location.hostname)) return; // live site + its draft deploys
+    var t = document.createElement('script');
+    t.src = 'https://link.msgsndr.com/js/external-tracking.js';
+    t.setAttribute('data-tracking-id', 'tk_3ed073ffcb3b40d8b113c1da3b73d02d');
+    t.defer = true;
+    document.body.appendChild(t);
+  } catch (e) { /* tracking must never break the page */ }
+})();
