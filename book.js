@@ -34,6 +34,54 @@
     heldNote: 'Dany will call you to confirm a time. In a hurry? Call 331-230-5878.',
     fail: 'Something went wrong. Please call 331-230-5878.',
   };
+
+  // The quick check before any times show. Fewer tire kickers, and the answers go to Danny
+  // with the booking. A "stop" answer shows a useful next step instead of the calendar.
+  // Towns come from tools/area_map.py (the service-area map) — keep the two in step.
+  const CALL = '331-230-5878';
+  const STOP = es ? {
+    emergency: ['Para una emergencia no reserve en línea. Llame ahora.', 'Si hay fuego o alguien está en peligro, llame primero al 911.'],
+    chicago: ['Vamos a Chicago cuando el trabajo lo requiere. Llámenos y cuéntenos del trabajo.', ''],
+    outside: ['Lo sentimos, ese lugar está fuera de nuestra zona. Trabajamos en los condados de Kane y DuPage.', '¿Está cerca del límite? Llame y pregunte.'],
+    owner: ['Necesitamos el permiso del dueño antes de trabajar en una propiedad.', 'Pídale permiso al dueño primero, o que él reserve la visita. ¿Preguntas? Llámenos.'],
+  } : {
+    emergency: ['Don’t book an emergency online. Call now.', 'If there’s fire or anyone is in danger, call 911 first.'],
+    chicago: ['We go into Chicago when the job calls for it. Call and tell us about the job.', ''],
+    outside: ['Sorry, that’s outside our area. We work in Kane and DuPage County.', 'Close to the line? Call and ask.'],
+    owner: ['We need the owner’s OK before we work on a property.', 'Ask the owner first, or have them book the visit. Questions? Give us a call.'],
+  };
+  const QS = [
+    { key: 'job', legend: es ? '1. ¿Qué trabajo es?' : '1. What’s the job?', opts: es ? [
+      ['Algo no funciona', 'troubleshooting'], ['Cargador EV', 'ev-charger'], ['Panel', 'panel-upgrade'],
+      ['Cableado, luces, tomacorrientes', 'residential'], ['Comercial', 'commercial'], ['Industrial', 'industrial'],
+      ['Otro', 'other'], ['Emergencia: chispas, olor a quemado, sin luz', 'emergency', 'emergency'],
+    ] : [
+      ['Something stopped working', 'troubleshooting'], ['EV charger', 'ev-charger'], ['Panel upgrade', 'panel-upgrade'],
+      ['Wiring, lights, outlets', 'residential'], ['Commercial', 'commercial'], ['Industrial', 'industrial'],
+      ['Something else', 'other'], ['Emergency: sparks, burning smell, no power', 'emergency', 'emergency'],
+    ] },
+    { key: 'town', legend: es ? '2. ¿Dónde es el trabajo?' : '2. Where’s the job?', opts: [
+      'Batavia', 'Geneva', 'St. Charles', 'Aurora', 'North Aurora', 'Elgin', 'South Elgin', 'Warrenville',
+      'Naperville', 'Wheaton', 'Lisle', 'Downers Grove',
+    ].map((t) => [t, t]).concat(es ? [
+      ['Otro pueblo de Kane o DuPage', 'other Kane/DuPage'], ['Chicago', 'Chicago', 'chicago'], ['En otro lugar', 'outside', 'outside'],
+    ] : [
+      ['Another Kane or DuPage town', 'other Kane/DuPage'], ['Chicago', 'Chicago', 'chicago'], ['Somewhere else', 'outside', 'outside'],
+    ]) },
+    { key: 'owner', legend: es ? '3. ¿Es su propiedad?' : '3. Is it your property?', opts: es ? [
+      ['Soy el dueño', 'owner'], ['Rento y el dueño está de acuerdo', 'renter, owner OK'], ['La administro por el dueño', 'manager'],
+      ['Rento y no he preguntado', 'renter, not asked', 'owner'],
+    ] : [
+      ['I own it', 'owner'], ['I rent, and the owner says OK', 'renter, owner OK'], ['I manage it for the owner', 'manager'],
+      ['I rent, haven’t asked yet', 'renter, not asked', 'owner'],
+    ] },
+    { key: 'when', legend: es ? '4. ¿Para cuándo?' : '4. When do you need it?', opts: es ? [
+      ['Lo antes posible', 'ASAP'], ['En las próximas semanas', 'next few weeks'], ['En un mes o más', 'a month or more'], ['Solo comparando precios', 'just getting prices'],
+    ] : [
+      ['As soon as possible', 'ASAP'], ['In the next few weeks', 'next few weeks'], ['A month or more out', 'a month or more'], ['Just getting prices', 'just getting prices'],
+    ] },
+  ];
+  const ans = {};                       // key -> { label, val, stop }
   const loc = es ? 'es-US' : 'en-US';
   const TZ = 'America/Chicago';
   const dayFmt = new Intl.DateTimeFormat(loc, { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' });
@@ -79,7 +127,7 @@
     const keys = Object.keys(days).sort();
     if (!keys.length) {
       // Nothing to book: hide the form so nobody fills it in for nothing.
-      [...form.children].forEach((el) => { if (el !== msg) el.style.display = 'none'; });
+      [...rest.children].forEach((el) => { if (el !== msg) el.style.display = 'none'; });
       say(T.none, true);
       const a = document.createElement('a');
       a.href = T.noneHref;
@@ -92,6 +140,55 @@
     daysEl.replaceChildren(...keys.map((d) => chip(dayFmt.format(new Date(d + 'T12:00:00-06:00')), () => showTimes(d), daysEl)));
   }
 
+  // Draw the four questions. Each shows once the one before it is answered; a stop answer
+  // shows a next step under it and keeps the calendar hidden. Changing an answer is one tap.
+  const qWrap = $('book-q'), rest = $('book-rest');
+  let loaded = false;
+  const qEls = QS.map((q) => {
+    const fs = document.createElement('fieldset');
+    fs.className = 'book__step';
+    const lg = document.createElement('legend');
+    lg.className = 'form-label';
+    lg.textContent = q.legend;
+    const box = document.createElement('div');
+    box.className = 'slots';
+    const stop = document.createElement('div');
+    stop.className = 'book__stop';
+    stop.setAttribute('role', 'status');
+    stop.hidden = true;
+    box.append(...q.opts.map(([label, val, why]) => chip(label, () => { ans[q.key] = { label, val, stop: why }; refresh(); }, box)));
+    fs.append(lg, box, stop);
+    qWrap.append(fs);
+    return { fs, stop };
+  });
+
+  function refresh() {
+    let open = true;                    // every question so far answered, none stopped
+    QS.forEach((q, i) => {
+      const { fs, stop } = qEls[i];
+      fs.hidden = !open;
+      const a = ans[q.key];
+      const why = open && a && a.stop;
+      stop.hidden = !why;
+      if (why) {
+        const [line1, line2] = STOP[why];
+        const call = document.createElement('a');
+        call.className = 'btn btn--primary btn--lg';
+        call.href = 'tel:3312305878';
+        call.textContent = (es ? 'Llamar al ' : 'Call ') + CALL;
+        const p1 = document.createElement('p'); p1.textContent = line1;
+        const p2 = document.createElement('p'); p2.textContent = line2;
+        stop.replaceChildren(p1, call, ...(line2 ? [p2] : []));
+      }
+      if (!a || why) open = false;
+    });
+    rest.hidden = !open;
+    if (open && !loaded) { loaded = true; load(); }
+  }
+
+  // One line for Danny: what they told the quick check.
+  const checkLine = () => QS.map((q) => (es ? { job: 'Trabajo', town: 'Pueblo', owner: 'Propiedad', when: 'Cuándo' } : { job: 'Job', town: 'Town', owner: 'Property', when: 'When' })[q.key] + ': ' + ans[q.key].val).join(' · ');
+
   // The contact form Netlify already knows. Same email to Danny, same text alert.
   function sendLead(d, status) {
     const q = new URLSearchParams(location.search);
@@ -100,7 +197,7 @@
     const body = new URLSearchParams({
       'form-name': 'contact',
       name: d.name, phone: d.phone, email: d.email, service: d.service,
-      message: `${status}: ${when}\nAddress: ${d.address}${d.notes ? '\n' + d.notes : ''}`,
+      message: `${status}: ${when}\nAddress: ${d.address}\nQuick check: ${d.check}${d.notes ? '\n' + d.notes : ''}`,
       page: location.pathname,
       'came-from': document.referrer || 'typed in or bookmarked',
       campaign: utm,
@@ -122,11 +219,10 @@
     if (!daysEl.querySelector('[aria-pressed="true"]')) return say(T.pickDay, true);
     if (!start) return say(T.pickTime, true);
     const f = new FormData(form);
-    const svc = form.querySelector('#bk-job');
     const d = {
       name: f.get('name').trim(), phone: f.get('phone').trim(), email: f.get('email').trim(),
-      address: f.get('address').trim(), service: f.get('job'), job: svc.options[svc.selectedIndex]?.text || '',
-      notes: f.get('notes').trim(), company: f.get('company'), start,
+      address: f.get('address').trim(), service: ans.job.val, job: ans.job.label,
+      notes: f.get('notes').trim(), company: f.get('company'), start, check: checkLine(),
     };
     if (!d.name || d.phone.replace(/\D/g, '').length < 10 || !d.address) return say(T.bad, true);
 
@@ -152,5 +248,5 @@
     say(T.fail, true);
   });
 
-  load();
+  refresh();
 })();

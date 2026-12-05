@@ -96,6 +96,7 @@ export default async (req) => {
     const address = clean(b.address, 160);
     const job = clean(b.job, 60);
     const notes = clean(b.notes, 1000);
+    const check = clean(b.check, 300);   // the page's quick check: job, town, property, when
     const start = clean(b.start, 40);
 
     if (!name || phone.replace(/\D/g, '').length < 10 || !address || !start) {
@@ -120,6 +121,12 @@ export default async (req) => {
       }),
     });
 
+    // Same answers as a contact note, so Danny sees them from the contact too.
+    if (check) {
+      await ghl(`/contacts/${contact.id}/notes`, { method: 'POST', body: JSON.stringify({ body: 'Website booking quick check: ' + check }) })
+        .catch((e) => console.log('Quick-check note not added:', e.message));
+    }
+
     const startMs = Date.parse(start);
     const appt = await ghl('/calendars/events/appointments', {
       method: 'POST',
@@ -132,7 +139,7 @@ export default async (req) => {
         title: `Estimate visit — ${name}${job ? ' — ' + job : ''}`,
         appointmentStatus: 'confirmed',
         address,
-        description: [job && 'Job: ' + job, notes, 'Phone: ' + phone, email && 'Email: ' + email]
+        description: [job && 'Job: ' + job, check && 'Quick check: ' + check, notes, 'Phone: ' + phone, email && 'Email: ' + email]
           .filter(Boolean)
           .join('\n'),
       }),

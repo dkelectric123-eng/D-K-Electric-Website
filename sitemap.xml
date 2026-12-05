@@ -98,6 +98,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://dkelectricllc.com/emergency-electrician</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dkelectricllc.com/emergency-electrician"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dkelectricllc.com/es/servicios/electricista-de-emergencia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dkelectricllc.com/emergency-electrician"/>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dkelectricllc.com/es/servicios/electricista-de-emergencia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dkelectricllc.com/emergency-electrician"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dkelectricllc.com/es/servicios/electricista-de-emergencia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dkelectricllc.com/emergency-electrician"/>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dkelectricllc.com/services/electrical-troubleshooting</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://dkelectricllc.com/services/electrical-troubleshooting"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://dkelectricllc.com/es/servicios/diagnostico-de-fallas"/>
