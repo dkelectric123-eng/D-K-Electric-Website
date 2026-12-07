@@ -50,6 +50,15 @@ async function ghl(path, init = {}) {
   return text ? JSON.parse(text) : {};
 }
 
+// A new contact who did not tick the text box gets GHL's SMS do-not-disturb, so no
+// workflow can text them. Contacts who already existed keep what they had (they may
+// have called us, or replied STOP before), so their DND is never touched here.
+async function noTextsUnlessAsked(res, consented) {
+  if (consented || !res?.new || !res.contact?.id) return;
+  await ghl(`/contacts/${res.contact.id}`, { method: 'PUT', body: JSON.stringify({ dndSettings: { SMS: { status: 'active', message: 'Did not tick the text box on the website form' } } }) })
+    .catch((e) => console.log('SMS DND not set:', e.message));
+}
+
 async function calendarId() {
   const { calendars = [] } = await ghl(`/calendars/?locationId=${LOCATION_ID}`);
   const cal = calendars.find((c) => c.name?.trim().endsWith(CALENDAR_NAME));
@@ -108,7 +117,7 @@ export default async (req) => {
     const days = await openSlots(calId);
     if (!Object.values(days).flat().includes(start)) return json({ error: 'taken' }, 409);
 
-    const { contact } = await ghl('/contacts/upsert', {
+    const up = await ghl('/contacts/upsert', {
       method: 'POST',
       body: JSON.stringify({
         locationId: LOCATION_ID,
@@ -120,6 +129,8 @@ export default async (req) => {
         tags: ['website booking', ...(b.sms_consent === true ? ['sms consent'] : [])],
       }),
     });
+    const { contact } = up;
+    await noTextsUnlessAsked(up, b.sms_consent === true);
 
     // Same answers as a contact note, so Danny sees them from the contact too.
     if (check) {

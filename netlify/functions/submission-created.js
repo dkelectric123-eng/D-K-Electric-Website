@@ -48,6 +48,15 @@ async function ghl(path, init = {}) {
   return text ? JSON.parse(text) : {};
 }
 
+// A new contact who did not tick the text box gets GHL's SMS do-not-disturb, so no
+// workflow can text them. Contacts who already existed keep what they had (they may
+// have called us, or replied STOP before), so their DND is never touched here.
+async function noTextsUnlessAsked(res, consented) {
+  if (consented || !res?.new || !res.contact?.id) return;
+  await ghl(`/contacts/${res.contact.id}`, { method: 'PUT', body: JSON.stringify({ dndSettings: { SMS: { status: 'active', message: 'Did not tick the text box on the website form' } } }) })
+    .catch((e) => console.log('SMS DND not set:', e.message));
+}
+
 // Exported for the self-check in tools/ — returns null when the lead should not go to GHL.
 export function ghlLead(d) {
   const clean = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -72,7 +81,9 @@ async function sendToGhl(d) {
   const lead = ghlLead(d);
   if (!lead) return console.log('Not sent to GoHighLevel (booking copy, or no name and contact).');
   try {
-    const { contact } = await ghl('/contacts/upsert', { method: 'POST', body: JSON.stringify(lead.contact) });
+    const up = await ghl('/contacts/upsert', { method: 'POST', body: JSON.stringify(lead.contact) });
+    const { contact } = up;
+    await noTextsUnlessAsked(up, d.sms_consent === 'yes');
     if (lead.note) await ghl(`/contacts/${contact.id}/notes`, { method: 'POST', body: JSON.stringify({ body: lead.note }) }).catch((e) => console.log('Note not added:', e.message));
     const { pipelines = [] } = await ghl(`/opportunities/pipelines?locationId=${LOCATION_ID}`);
     const pipe = pipelines.find((p) => p.name === PIPELINE_NAME);
