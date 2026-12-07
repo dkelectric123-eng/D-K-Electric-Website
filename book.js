@@ -223,6 +223,7 @@
       name: f.get('name').trim(), phone: f.get('phone').trim(), email: f.get('email').trim(),
       address: f.get('address').trim(), service: ans.job.val, job: ans.job.label,
       notes: f.get('notes').trim(), company: f.get('company'), start, check: checkLine(),
+      sms_consent: f.get('sms_consent') === 'yes',
     };
     if (!d.name || d.phone.replace(/\D/g, '').length < 10 || !d.address) return say(T.bad, true);
 

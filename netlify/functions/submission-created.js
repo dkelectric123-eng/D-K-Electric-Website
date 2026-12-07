@@ -59,7 +59,8 @@ export function ghlLead(d) {
       locationId: LOCATION_ID, name,
       ...(phone && { phone }), ...(email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && { email }),
       source: 'dkelectricllc.com ' + (clean(d.page, 80) || 'contact form'),
-      tags: ['website form'],
+      // Texts only go to people who ticked the optional box (carriers require it).
+      tags: ['website form', ...(d.sms_consent === 'yes' ? ['sms consent'] : [])],
     },
     title: name + (d.service ? ' — ' + clean(d.service, 60) : ''),
     note: [d.service && 'Job: ' + clean(d.service, 60), clean(d.message, 1500), d.page && 'Page: ' + clean(d.page, 120), d['came-from'] && 'Came from: ' + clean(d['came-from'], 200), d.campaign && 'Campaign: ' + clean(d.campaign, 200)].filter(Boolean).join('\n'),

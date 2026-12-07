@@ -117,7 +117,7 @@ export default async (req) => {
         ...(email && { email }),
         address1: address,
         source: 'dkelectricllc.com booking page',
-        tags: ['website booking'],
+        tags: ['website booking', ...(b.sms_consent === true ? ['sms consent'] : [])],
       }),
     });
 
