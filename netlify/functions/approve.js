@@ -95,7 +95,7 @@ export default async (req) => {
 <div class="card"><strong>${esc(when(appt.startTime))}</strong>\n${esc(appt.title)}\n\n${esc(appt.notes || appt.description || '')}</div>
 <form method="post"><input type="hidden" name="c" value="${esc(c)}"><input type="hidden" name="a" value="${esc(a)}"><input type="hidden" name="k" value="${esc(k)}">
 <button class="${yes ? 'yes' : 'no'}" type="submit">${yes ? 'YES, book it' : 'NO, can’t take it'}</button></form>
-<p><small>The customer gets a text either way.</small></p>`);
+<p><small>If they agreed to texts, they get one either way. If not, give them a call.</small></p>`);
     }
 
     await ghl(`/calendars/events/appointments/${encodeURIComponent(appt.id)}`, {
@@ -103,8 +103,8 @@ export default async (req) => {
       body: JSON.stringify({ calendarId: appt.calendarId, appointmentStatus: yes ? 'confirmed' : 'cancelled' }),
     });
     return page('Done', yes
-      ? `<h1>Booked. ✅</h1><p>${esc(when(appt.startTime))}. The customer gets a text saying it’s confirmed.</p>`
-      : `<h1>Turned down.</h1><p>The time is free again. The customer gets a text saying you’ll call to find another time.</p>`);
+      ? `<h1>Booked. ✅</h1><p>${esc(when(appt.startTime))}. If they agreed to texts, they get one saying it’s confirmed. If not, give them a call.</p>`
+      : `<h1>Turned down.</h1><p>The time is free again. Give them a call to find another time. (If they agreed to texts, they also get one saying you’ll call.)</p>`);
   } catch (e) {
     console.log('Approve error:', e.message);
     return page('Something went wrong', '<h1>That didn’t go through.</h1><p>Nothing changed. Try again, or call the customer.</p>', 502);
