@@ -111,6 +111,7 @@
   </script>
   <script>document.documentElement.classList.add('js')</script>
   <script data-autoes>(function(){try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(!/^es\b/i.test(l)||/[?&]lang=en/.test(location.search))return;var r=document.referrer;if(r&&new URL(r).host===location.host)return;var a=document.querySelector('link[rel=alternate][hreflang=es]');if(a)location.replace(new URL(a.href).pathname+location.search+location.hash)}catch(e){}})()</script>
+  <script src="/assets/ga.js" async></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -391,6 +392,7 @@ headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 body: new URLSearchParams(data).toString()
 });
 if (!res.ok) throw new Error('Form POST returned ' + res.status);
+if (window.gtag) gtag('event', 'generate_lead', { form: 'contact' });
 form.style.display = 'none';
       const ty = document.getElementById('thank-you'); ty.style.display = 'block'; ty.focus();
     } catch (err) {

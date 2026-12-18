@@ -250,6 +250,7 @@
     if (d.company) return done(T.booked, '', '');               // bot: say nothing useful
 
     if (r && r.ok) {
+      if (window.gtag) gtag('event', 'generate_lead', { form: 'booking' });
       const res = await r.json().catch(() => ({}));
       sendLead(d, res.held ? 'HELD ONLINE - DANNY TO APPROVE' : 'BOOKED ONLINE');
       return res.held
@@ -258,6 +259,7 @@
     }
     // GHL didn't take it. Never lose the lead: it still goes to Danny by email.
     const sent = await sendLead(d, 'NOT BOOKED - CALL TO CONFIRM. Wanted');
+    if (sent && window.gtag) gtag('event', 'generate_lead', { form: 'booking' });
     if (sent) return done(T.held, fullFmt.format(new Date(start)), T.heldNote);
     say(T.fail, true);
   });

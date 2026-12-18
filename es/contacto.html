@@ -114,6 +114,7 @@
   <link rel="alternate" hreflang="en" href="https://dkelectricllc.com/contact" />
   <link rel="alternate" hreflang="x-default" href="https://dkelectricllc.com/contact" />
   <meta property="og:locale" content="es_US" />
+  <script src="/assets/ga.js" async></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -394,6 +395,7 @@ headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 body: new URLSearchParams(data).toString()
 });
 if (!res.ok) throw new Error('Form POST returned ' + res.status);
+if (window.gtag) gtag('event', 'generate_lead', { form: 'contact' });
 form.style.display = 'none';
       const ty = document.getElementById('thank-you'); ty.style.display = 'block'; ty.focus();
     } catch (err) {
