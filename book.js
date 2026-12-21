@@ -20,7 +20,7 @@
     booked: 'Listo. Su visita está reservada:',
     bookedNote: 'No enviamos confirmación por mensaje de texto. Guarde esta hora. ¿Necesita cambiarla? Llame al 331-230-5878.',
     held: 'Recibimos su solicitud, pero no pudimos apartar la hora en línea.',
-    heldNote: 'Dany le llamará para confirmar la hora. ¿Prisa? Llame al 331-230-5878.',
+    heldNote: 'Danny le llamará para confirmar la hora. ¿Prisa? Llame al 331-230-5878.',
     fail: 'Algo salió mal. Por favor llame al 331-230-5878.',
   } : {
     loading: 'Finding open times…',
@@ -37,7 +37,7 @@
     booked: 'Done. Your visit is booked:',
     bookedNote: 'We don’t send a text confirmation. Save this time. Need to change it? Call 331-230-5878.',
     held: 'We got your request, but couldn’t lock in the time online.',
-    heldNote: 'Dany will call you to confirm a time. In a hurry? Call 331-230-5878.',
+    heldNote: 'Danny will call you to confirm a time. In a hurry? Call 331-230-5878.',
     fail: 'Something went wrong. Please call 331-230-5878.',
   };
 
